@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Interactivo de Embriología — MED 121</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .option-card:hover {
+      transform: translateY(-1px);
+    }
+    .scroll-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scroll-thin::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark .scroll-thin::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-teal-500 selection:text-white">
+  <!-- Contenedor principal -->
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Encabezado superior -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-sm shadow-sm shrink-0">
+              MED
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                  Banco de Preguntas de Embriología
+                </h1>
+                <span class="px-2 py-0.5 text-xs font-semibold rounded-full bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200">
+                  MED 121 · Temas 7.2 – 8.5
+                </span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">
+                90 reactivos interactivos · Práctica clínica y evaluación embriológica
+              </p>
+            </div>
+          </div>
+
+          <!-- Controles superiores -->
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+            <!-- Temporizador opcional -->
+            <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm">
+              <span class="font-semibold text-slate-600 dark:text-slate-300">Tiempo:</span>
+              <span id="timerDisplay" class="font-mono font-bold text-teal-700 dark:text-teal-300 tabular-nums">00:00</span>
+              <button
+                type="button"
+                id="toggleTimerBtn"
+                class="ml-1 px-2 py-0.5 rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 text-xs font-medium transition"
+                title="Pausar o reanudar temporizador"
+              >
+                Pausar
+              </button>
+              <button
+                type="button"
+                id="resetTimerBtn"
+                class="px-2 py-0.5 rounded-lg bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 text-xs font-medium transition"
+                title="Reiniciar temporizador"
+              >
+                00:00
+              </button>
+            </div>
+
+            <!-- Mostrar / Ocultar respuestas correctas -->
+            <button
+              type="button"
+              id="toggleAnswersBtn"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800 transition"
+            >
+              Mostrar claves: OFF
+            </button>
+
+            <!-- Botón reiniciar -->
+            <button
+              type="button"
+              id="restartExamBtn"
+              class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-rose-300 bg-rose-50 text-rose-800 hover:bg-rose-100 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-800 transition"
+            >
+              Reiniciar examen
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de progreso general -->
+        <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div class="flex-1">
+            <div class="flex justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">
+              <span id="progressText">Respondidas: 0 de 90 (0%)</span>
+              <span id="activeScopeText">Alcance: Todos los temas</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="progressBar" class="h-full bg-teal-600 transition-all duration-300 rounded-full" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="evaluateBtn"
+              class="w-full sm:w-auto px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+            >
+              Evaluar examen
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Barra de configuración: Tema y Modo -->
+    <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+          <!-- Selector de tema -->
+          <div class="lg:col-span-7">
+            <label for="topicSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Seleccionar tema del banco
+            </label>
+            <select
+              id="topicSelect"
+              class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+            >
+              <option value="ALL">Todos los temas (7.2 al 8.5 — 90 preguntas)</option>
+              <option value="7.2">Tema 7.2: Intestino medio y Formación del esófago, estómago e intestinos (10 preg.)</option>
+              <option value="7.3">Tema 7.3: FORMACIÓN DEL HÍGADO, PÁNCREAS Y VESÍCULAS BILIAR (10 preg.)</option>
+              <option value="7.4">Tema 7.4: Formación de pulmones, árbol bronquial y cavidad pleural (10 preg.)</option>
+              <option value="7.5">Tema 7.5: MALFORMACIONES DIGESTIVAS Y RESPIRATORIAS: FÍSTULA TRAQUEOESOFÁGICA, ATRESIAS, HERNIA DIAFRAGMÁTICA (10 preg.)</option>
+              <option value="8.1">TEMA 8.1: FORMACIÓN DE PRONEFROS, MESONEFROS Y METANEFROS (10 preg.)</option>
+              <option value="8.2">Tema 8.2: Desarrollo de uréteres, vejiga y uretra (10 preg.)</option>
+              <option value="8.3">Tema 8.3: Diferenciación sexual: genital y ductal (10 preg.)</option>
+              <option value="8.4">Tema 8.4: Desarrollo de genitales internos y externos masculinos y femeninos (10 preg.)</option>
+              <option value="8.5">Tema 8.5: Desarrollo de piel y anexos cutáneos (glándulas, pelo, uñas) (10 preg.)</option>
+            </select>
+          </div>
+
+          <!-- Selector de modo -->
+          <div class="lg:col-span-5">
+            <span class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+              Modo de práctica
+            </span>
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <button
+                type="button"
+                id="modeExamBtn"
+                data-mode="exam"
+                class="mode-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition cursor-pointer"
+              >
+                Modo Examen
+              </button>
+              <button
+                type="button"
+                id="modeStudyBtn"
+                data-mode="study"
+                class="mode-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition cursor-pointer"
+              >
+                Modo Estudio
+              </button>
+            </div>
+          </div>
+        </div>
+        <p id="modeHelperText" class="mt-2.5 text-xs text-slate-500 dark:text-slate-400">
+          <strong>Modo Examen:</strong> Responde las preguntas y pulsa <em>Evaluar examen</em> al finalizar para calcular calificación, desglose por tema y revisión detallada.
+        </p>
+      </div>
+    </section>
+
+    <!-- Panel de Resultados (oculto hasta evaluar) -->
+    <section id="resultsSection" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-teal-600/40 dark:border-teal-500/40 p-5 sm:p-6 shadow-md">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200 mb-1">
+              Resultado de Evaluación
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white" id="scoreHeading">
+              Calificación: 0 / 0 (0%)
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5" id="scoreSummaryDetail">
+              Aciertos: 0 · Errores: 0 · Sin responder: 0
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              id="filterWrongBtn"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-100 text-rose-800 hover:bg-rose-200 dark:bg-rose-900/50 dark:text-rose-200 transition cursor-pointer"
+            >
+              Ver solo errores
+            </button>
+            <button
+              type="button"
+              id="filterAllReviewBtn"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 transition cursor-pointer"
+            >
+              Ver todas las preguntas
+            </button>
+          </div>
+        </div>
+
+        <!-- Desglose por tema -->
+        <div class="pt-5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">
+            Desglose de desempeño por tema
+          </h3>
+          <div id="topicBreakdownGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cuerpo principal: Navegador lateral + Tarjeta de pregunta activa / Lista -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Columna izquierda: Pregunta activa y navegación -->
+        <div class="lg:col-span-8 space-y-4">
+          <div id="questionContainer" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+            <!-- Renderizado dinámico por JavaScript -->
+          </div>
+
+          <!-- Navegación ágil Anterior / Siguiente -->
+          <div class="flex items-center justify-between gap-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 shadow-sm">
+            <button
+              type="button"
+              id="prevQuestionBtn"
+              class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-sm font-semibold text-slate-800 dark:text-slate-100 disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+            >
+              ← Anterior
+            </button>
+
+            <div class="text-center">
+              <span id="navPositionLabel" class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+                Pregunta 1 de 90
+              </span>
+              <p class="text-[11px] text-slate-400 hidden sm:block">Usa las teclas ← y → para desplazarte</p>
+            </div>
+
+            <button
+              type="button"
+              id="nextQuestionBtn"
+              class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold disabled:opacity-40 disabled:pointer-events-none transition cursor-pointer"
+            >
+              Siguiente →
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Mapa de preguntas -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm lg:sticky lg:top-28">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Mapa de preguntas</h2>
+            <span id="mapCounterBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              0 / 90
+            </span>
+          </div>
+
+          <!-- Leyenda -->
+          <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 dark:text-slate-400 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-teal-600 inline-block"></span> Actual
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-indigo-100 border border-indigo-400 inline-block"></span> Respondida
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Correcta
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Incorrecta
+            </span>
+          </div>
+
+          <div id="questionMapGrid" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-8 gap-1.5 max-h-[340px] overflow-y-auto scroll-thin pr-1"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
+      Banco de Preguntas de Embriología (MED 121) · Material de estudio y autoevaluación médica
+    </footer>
+  </div>
+
+  <!-- Modal / Diálogo interno para confirmación de reinicio -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">¿Reiniciar el examen?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+        Se borrarán todas las respuestas seleccionadas, el estado de evaluación y el temporizador volverá a 00:00.
+      </p>
+      <div class="mt-5 flex justify-end gap-2.5">
+        <button
+          type="button"
+          id="cancelRestartBtn"
+          class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+        >
+          Cancelar
+        </button>
+        <button
+          type="button"
+          id="confirmRestartBtn"
+          class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold transition cursor-pointer"
+        >
+          Sí, reiniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BANCO COMPLETO DE PREGUNTAS DE EMBRIOLOGÍA (MED 121) - TEMAS 7.2 A 8.5
+    // =========================================================================
+    const TOPICS = {
+      "7.2": "7.2 Intestino medio y Formación del esófago, estómago e intestinos",
+      "7.3": "Tema 7.3 FORMACIÓN DEL HÍGADO, PÁNCREAS Y VESÍCULAS BILIAR",
+      "7.4": "7.4 Formación de pulmones, árbol bronquial y cavidad pleural",
+      "7.5": "7.5 MALFORMACIONES DIGESTIVAS Y RESPIRATORIAS: FÍSTULA TRAQUEOESOFÁGICA, ATRESIAS, HERNIA DIAFRAGMÁTICA",
+      "8.1": "TEMA 8.1: FORMACIÓN DE PRONEFROS, MESONEFROS Y METANEFROS",
+      "8.2": "8.2 Desarrollo de uréteres, vejiga y uretra",
+      "8.3": "8.3: Diferenciación sexual: genital y ductal",
+      "8.4": "8.4: Desarrollo de genitales internos y externos masculinos y femeninos",
+      "8.5": "8.5 Desarrollo de piel y anexos cutáneos (glándulas, pelo, uñas)"
+    };
+
+    const QUESTIONS = [
+      // ---------------- TEMA 7.2 (10 preguntas) ----------------
+      {
+        id: "7.2-1",
+        topic: "7.2",
+        numLabel: "1",
+        text: "¿A partir de qué estructura se forma el aparato digestivo?",
+        options: {
+          a: "Notocorda",
+          b: "Tubo neural",
+          c: "Tubo intestinal primitivo",
+          d: "Conducto vitelino"
+        },
+        answer: "c",
+        rationale: "El aparato digestivo se origina principalmente a partir del tubo intestinal primitivo, formado por la incorporación de parte del saco vitelino durante el plegamiento embrionario."
+      },
+      {
+        id: "7.2-2",
+        topic: "7.2",
+        numLabel: "2",
+        text: "¿En qué semana de gestación comienza el desarrollo del aparato digestivo?",
+        options: {
+          a: "En la tercera semana",
+          b: "En la cuarta semana",
+          c: "En la quinta semana",
+          d: "En la sexta semana"
+        },
+        answer: "b",
+        rationale: "El plegamiento céfalo-caudal y lateral del embrión en la cuarta semana incorpora el saco vitelino dorsal al interior embrionario e inicia la conformación del intestino primitivo."
+      },
+      {
+        id: "7.2-3",
+        topic: "7.2",
+        numLabel: "3",
+        text: "¿Qué pasa en el proceso denominado plegamiento embrionario?",
+        options: {
+          a: "El embrión pasa de tener una estructura relativamente plana a adquirir una forma cilíndrica",
+          b: "El embrión pasa de una forma cilíndrica a un disco trilaminar plano",
+          c: "El ectodermo queda ubicado en el interior formando el tubo digestivo",
+          d: "La cavidad amniótica se reduce hasta desaparecer por completo"
+        },
+        answer: "a",
+        rationale: "Durante el plegamiento embrionario, el disco embrionario plano se incurva en los planos longitudinal y transversal, dando al embrión una forma cilíndrica."
+      },
+      {
+        id: "7.2-4",
+        topic: "7.2",
+        numLabel: "4",
+        text: "¿Qué es el tubo intestinal primitivo?",
+        options: {
+          a: "Es una estructura derivada exclusivamente del ectodermo superficial",
+          b: "Es una estructura tubular derivada sólo del mesodermo esplácnico",
+          c: "Es la porción dorsal del saco vitelino",
+          d: "Es la parte del saco vitelino que queda incorporada al interior del embrión"
+        },
+        answer: "d",
+        rationale: "El intestino primitivo corresponde a la porción del saco vitelino que queda incorporada dentro del cuerpo del embrión como consecuencia del plegamiento."
+      },
+      {
+        id: "7.2-5",
+        topic: "7.2",
+        numLabel: "5",
+        text: "¿Cuál es la división del intestino primitivo?",
+        options: {
+          a: "Intestino anterior, intestino medio e intestino posterior",
+          b: "Duodeno, yeyuno e íleon",
+          c: "Ciego, colon y recto",
+          d: "Esófago, estómago e intestino delgado"
+        },
+        answer: "a",
+        rationale: "Anatómicamente y embriológicamente, el intestino primitivo se divide en intestino anterior, intestino medio e intestino posterior."
+      },
+      {
+        id: "7.2-6",
+        topic: "7.2",
+        numLabel: "6",
+        text: "¿A partir de qué estructura se forma el esófago?",
+        options: {
+          a: "A partir del endodermo del intestino anterior (porción dorsal)",
+          b: "Porción cefálica del intestino anterior",
+          c: "Divertículo respiratorio o yema pulmonar",
+          d: "Intestino posterior"
+        },
+        answer: "a",
+        rationale: "El esófago se desarrolla a partir de la porción dorsal/caudal del intestino anterior tras la separación del divertículo respiratorio ventral."
+      },
+      {
+        id: "7.2-7",
+        topic: "7.2",
+        numLabel: "7",
+        text: "¿A partir de qué estructura se forma la tráquea, los bronquios y los pulmones.?",
+        options: {
+          a: "A partir de la pared ventral del intestino anterior que se evaginan formando así un divertículo respiratorio o yema pulmonar",
+          b: "Porción cefálica del intestino anterior",
+          c: "Divertículo respiratorio o yema pulmonar",
+          d: "Intestino posterior"
+        },
+        answer: "a",
+        rationale: "El aparato respiratorio inferior surge como una evaginación ventral del intestino anterior (divertículo respiratorio / yema laringotraqueal)."
+      },
+      {
+        id: "7.2-8",
+        topic: "7.2",
+        numLabel: "8",
+        text: "¿Qué evento separa al esófago del sistema respiratorio?",
+        options: {
+          a: "Fusión de los pliegues pleuropericárdicos",
+          b: "Formación del tabique traqueoesofágico",
+          c: "Herniación fisiológica del intestino anterior",
+          d: "Rotación longitudinal del mesogastrio ventral"
+        },
+        answer: "b",
+        rationale: "Las crestas traqueoesofágicas se fusionan en la línea media formando el tabique traqueoesofágico, que divide el intestino anterior en esófago dorsal y tráquea ventral."
+      },
+      {
+        id: "7.2-9",
+        topic: "7.2",
+        numLabel: "9",
+        text: "¿Cómo es la formación del tubo delgado y grueso?",
+        options: {
+          a: "Mediante elongación, herniación fisiológica, rotación alrededor de la arteria mesentérica superior y retorno a la cavidad abdominal",
+          b: "El revestimiento epitelial tanto del intestino delgado como del grueso deriva completamente del ectodermo",
+          c: "Todo el intestino delgado se forma a partir del intestino anterior, mientras que el intestino grueso se origina exclusivamente del intestino posterior",
+          d: "Se desarrollan por cavitación de un cordón macizo de células ectodérmicas"
+        },
+        answer: "a",
+        rationale: "El asa intestinal primitiva (irrigada por la arteria mesentérica superior) experimenta elongación, herniación fisiológica hacia el cordón umbilical, rotación de 270° en sentido antihorario y reducción/retorno al abdomen."
+      },
+      {
+        id: "7.2-10",
+        topic: "7.2",
+        numLabel: "10",
+        text: "¿Qué es la rotación gástrica?",
+        options: {
+          a: "Giro de 90 grados que hace el estómago primitivo en sentido horario para adoptar su forma, orientación y fijación anatómica definitiva dentro del abdomen",
+          b: "Un giro de $90^{\\circ}$ en sentido antihorario alrededor de su eje longitudinal",
+          c: "Una rotación de $270^{\\circ}$ en sentido antihorario alrededor del eje de la arteria mesentérica superior",
+          d: "Giro de 120 grados que hace el estómago primitivo en sentido horario para adoptar su forma, orientación y fijación anatómica definitiva dentro del abdomen"
+        },
+        answer: "a",
+        rationale: "El estómago primitivo gira aproximadamente 90° en sentido horario alrededor de su eje longitudinal, desplazando su borde dorsal (curvatura mayor) a la izquierda y su borde ventral (curvatura menor) a la derecha."
+      },
+
+      // ---------------- TEMA 7.3 (10 preguntas) ----------------
+      {
+        id: "7.3-1",
+        topic: "7.3",
+        numLabel: "1",
+        text: "¿De qué capa germinal se originan principalmente el hígado, el páncreas y la vesícula biliar?",
+        options: {
+          a: "Ectodermo del intestino anterior",
+          b: "Endodermo del intestino anterior",
+          c: "Mesodermo lateral",
+          d: "Mesodermo paraxial"
+        },
+        answer: "b",
+        rationale: "El parénquima glandular del hígado, páncreas y vías biliares/vesícula biliar deriva del epitelio endodérmico de la porción distal del intestino anterior."
+      },
+      {
+        id: "7.3-2",
+        topic: "7.3",
+        numLabel: "2",
+        text: "¿A partir de qué estructura embrionaria se origina el primordio hepático a la mitad de la tercera semana del desarrollo?",
+        options: {
+          a: "Evaginación del epitelio endodérmico en el extremo distal del intestino anterior",
+          b: "Condensación del mesodermo esplácnico adyacente al intestino medio",
+          c: "Invaginación del ectodermo superficial sobre el tabique transverso",
+          d: "Proliferación directa del mesodermo del pedículo del saco vitelino"
+        },
+        answer: "a",
+        rationale: "El primordio hepático (yema hepática o divertículo hepático) surge como una evaginación del epitelio endodérmico en el extremo distal del intestino anterior hacia el tabique transverso."
+      },
+      {
+        id: "7.3-3",
+        topic: "7.3",
+        numLabel: "3",
+        text: "¿Qué factores de transcripción participan en la diferenciación de las células del campo hepático hacia hepatocitos y líneas celulares biliares?",
+        options: {
+          a: "PAX6 y SOX9",
+          b: "HNF3 y HNF4",
+          c: "HOXA13 y NKX2-5",
+          d: "TBX5 y GATA4"
+        },
+        answer: "b",
+        rationale: "Los factores de transcripción hepáticos HNF3 (FOXA) y HNF4 participan en la especificación y diferenciación de las células progenitoras hepáticas hacia hepatocitos y colangiocitos/líneas biliares."
+      },
+      {
+        id: "7.3-4",
+        topic: "7.3",
+        numLabel: "4",
+        text: "¿De qué estructura embrionaria se origina la vesícula biliar?",
+        options: {
+          a: "Intestino posterior",
+          b: "Divertículo hepático, específicamente de la porción caudal o pars cystica.",
+          c: "Septum transversum.",
+          d: "Intestino medio"
+        },
+        answer: "b",
+        rationale: "El divertículo hepático se divide en una porción craneal (pars hepatica) y una porción caudal (pars cystica), de la cual se forman la vesícula biliar y el conducto cístico."
+      },
+      {
+        id: "7.3-5",
+        topic: "7.3",
+        numLabel: "5",
+        text: "¿Qué estructura se forma por la unión del conducto hepático común y el conducto cístico?",
+        options: {
+          a: "Conducto pancreático.",
+          b: "Conducto hepático derecho.",
+          c: "Conducto colédoco.",
+          d: "Conducto hepático izquierdo."
+        },
+        answer: "c",
+        rationale: "La confluencia del conducto hepático común (formado por los conductos hepáticos derecho e izquierdo) y el conducto cístico da lugar al conducto colédoco."
+      },
+      {
+        id: "7.3-6",
+        topic: "7.3",
+        numLabel: "6",
+        text: "Durante la rotación del duodeno hacia la derecha, ¿qué sucede con la yema pancreática ventral?",
+        options: {
+          a: "Se desplaza hacia adelante y forma el cuerpo y la cola del páncreas.",
+          b: "Se desplaza posteriormente alrededor del duodeno y se fusiona con la yema dorsal.",
+          c: "Permanece en su posición original y forma la totalidad de la cabeza pancreática.",
+          d: "Se incorpora al mesenterio dorsal y forma el conducto pancreático accesorio."
+        },
+        answer: "b",
+        rationale: "Al rotar el duodeno en forma de 'C' hacia la derecha, la yema pancreática ventral migra dorsalmente alrededor del duodeno para situarse por debajo y detrás de la yema pancreática dorsal y fusionarse con ella."
+      },
+      {
+        id: "7.3-7",
+        topic: "7.3",
+        numLabel: "7",
+        text: "Después de la fusión de las yemas pancreáticas, ¿cuál es el origen embrionario del conducto pancreático principal (de Wirsung)?",
+        options: {
+          a: "Se forma exclusivamente a partir del conducto de la yema dorsal.",
+          b: "Se forma a partir del conducto de la yema ventral y la porción distal del conducto dorsal.",
+          c: "Se forma a partir de la porción proximal del conducto dorsal y desemboca en la papila menor.",
+          d: "Se forma por la unión de los conductos hepático y cístico."
+        },
+        answer: "b",
+        rationale: "El conducto pancreático principal (de Wirsung) resulta de la anastomosis del conducto de la yema ventral con la porción distal del conducto pancreático dorsal."
+      },
+      {
+        id: "7.3-8",
+        topic: "7.3",
+        numLabel: "8",
+        text: "¿Qué es una amniocentesis?",
+        options: {
+          a: "Un estudio para medir el crecimiento del feto.",
+          b: "Una prueba prenatal en la que se obtiene una pequeña muestra del líquido que rodea al bebé dentro del útero.",
+          c: "Un procedimiento para observar los órganos del bebé mediante ultrasonido.",
+          d: "Un análisis para conocer la cantidad de sangre que recibe el feto."
+        },
+        answer: "b",
+        rationale: "La amniocentesis es un procedimiento diagnóstico prenatal en el que se extrae una pequeña cantidad de líquido amniótico de la cavidad uterina para análisis genéticos, bioquímicos o citológicos."
+      },
+      {
+        id: "7.3-9",
+        topic: "7.3",
+        numLabel: "9",
+        text: "¿Qué alteración congénita se da si la yema pancreática ventral se bifurca o rota de forma anómala alrededor del duodeno?",
+        options: {
+          a: "Páncreas divisum",
+          b: "Páncreas anular",
+          c: "Tejido pancreático ectópico",
+          d: "Lóbulo de riedel"
+        },
+        answer: "b",
+        rationale: "Cuando la yema pancreática ventral se bifurca y sus porciones rodean el duodeno en sentido opuesto formando un anillo completo o incompleto, se produce el páncreas anular, que puede obstruir el duodeno."
+      },
+      {
+        id: "7.3-10",
+        topic: "7.3",
+        numLabel: "10",
+        text: "¿Cuál es la consecuencia de un quiste de colédoco?",
+        options: {
+          a: "Obstrucción al flujo de bilis desde el hígado hacia el intestino",
+          b: "Falla en la remodelación del conducto biliar",
+          c: "Estasis biliar y riesgo de complicaciones hepatobiliares",
+          d: "Formación de una lengüeta hepática inferior"
+        },
+        answer: "c",
+        rationale: "La dilatación quística del conducto colédoco favorece la estasis biliar, colangitis, litiasis, pancreatitis y mayor riesgo de complicaciones hepatobiliares (incluida malignización a largo plazo)."
+      },
+
+      // ---------------- TEMA 7.4 (10 preguntas) ----------------
+      {
+        id: "7.4-1",
+        topic: "7.4",
+        numLabel: "1",
+        text: "¿En qué semana aparece el divertículo respiratorio?",
+        options: {
+          a: "Segunda semana",
+          b: "Cuarta semana",
+          c: "Sexta semana",
+          d: "Octava semana"
+        },
+        answer: "b",
+        rationale: "El divertículo respiratorio (yema pulmonar) aparece hacia el final de la cuarta semana en la pared ventral del intestino anterior."
+      },
+      {
+        id: "7.4-2",
+        topic: "7.4",
+        numLabel: "2",
+        text: "¿Qué capa embrionaria forma el revestimiento epitelial interno de los pulmones?",
+        options: {
+          a: "Ectodermo",
+          b: "Mesodermo",
+          c: "Endodermo",
+          d: "Notocorda"
+        },
+        answer: "c",
+        rationale: "El revestimiento epitelial interno de la laringe, tráquea, bronquios y alvéolos pulmonares procede del endodermo, mientras que el cartílago, músculo liso y tejido conectivo derivan del mesodermo esplácnico."
+      },
+      {
+        id: "7.4-3",
+        topic: "7.4",
+        numLabel: "3",
+        text: "¿Qué estructura separa la tráquea del esófago?",
+        options: {
+          a: "Tabique traqueoesofágico",
+          b: "Tabique nasal",
+          c: "Diafragma",
+          d: "Pleura visceral"
+        },
+        answer: "a",
+        rationale: "El tabique traqueoesofágico divide el tubo laringotraqueal anterior (tráquea y yemas pulmonares) del esófago posterior."
+      },
+      {
+        id: "7.4-4",
+        topic: "7.4",
+        numLabel: "4",
+        text: "¿Cuántos lóbulos tiene el pulmón derecho?",
+        options: {
+          a: "Dos",
+          b: "Cuatro",
+          c: "Cinco",
+          d: "Tres"
+        },
+        answer: "d",
+        rationale: "El brote bronquial derecho se divide en tres bronquios secundarios o lobares, originando los tres lóbulos del pulmón derecho (superior, medio e inferior)."
+      },
+      {
+        id: "7.4-5",
+        topic: "7.4",
+        numLabel: "5",
+        text: "¿Cuántos lóbulos tiene el pulmón izquierdo?",
+        options: {
+          a: "Tres",
+          b: "Dos",
+          c: "Cuatro",
+          d: "Uno"
+        },
+        answer: "b",
+        rationale: "El brote bronquial izquierdo se divide en dos bronquios secundarios o lobares, conformando los dos lóbulos del pulmón izquierdo (superior e inferior)."
+      },
+      {
+        id: "7.4-6",
+        topic: "7.4",
+        numLabel: "6",
+        text: "¿Qué células producen el surfactante pulmonar?",
+        options: {
+          a: "Neumocitos tipo I",
+          b: "Eritrocitos",
+          c: "Neumocitos tipo II",
+          d: "Leucocitos"
+        },
+        answer: "c",
+        rationale: "Los neumocitos tipo II (células alveolares tipo II) sintetizan y secretan el factor surfactante pulmonar (rico en fosfolípidos como la dipalmitoilfosfatidilcolina) a partir del tercer trimestre."
+      },
+      {
+        id: "7.4-7",
+        topic: "7.4",
+        numLabel: "7",
+        text: "¿Cuál es la función principal del surfactante pulmonar?",
+        options: {
+          a: "Evitar el colapso de los alvéolos",
+          b: "Producir oxígeno",
+          c: "Transportar sangre",
+          d: "Formar cartílago"
+        },
+        answer: "a",
+        rationale: "El surfactante disminuye la tensión superficial en la interfase aire-líquido alveolar, previniendo el colapso (atelectasia) de los alvéolos al final de la espiración."
+      },
+      {
+        id: "7.4-8",
+        topic: "7.4",
+        numLabel: "8",
+        text: "¿Qué permiten los alvéolos pulmonares?",
+        options: {
+          a: "La digestión",
+          b: "La circulación linfática",
+          c: "La producción de sangre",
+          d: "El intercambio gaseoso"
+        },
+        answer: "d",
+        rationale: "Los alvéolos pulmonares constituyen la unidad terminal de intercambio gaseoso (difusión de oxígeno y dióxido de carbono) entre el aire alveolar y la sangre capilar."
+      },
+      {
+        id: "7.4-9",
+        topic: "7.4",
+        numLabel: "9",
+        text: "¿Qué estructura forma la barrera hematogaseosa junto con los capilares?",
+        options: {
+          a: "Cartílago",
+          b: "Neumocitos tipo I",
+          c: "Músculo liso",
+          d: "Pleura parietal"
+        },
+        answer: "b",
+        rationale: "Los neumocitos tipo I son células epiteliales escamosas muy delgadas que, junto con su membrana basal y el endotelio de los capilares pulmonares, conforman la membrana/barrera hematogaseosa."
+      },
+      {
+        id: "7.4-10",
+        topic: "7.4",
+        numLabel: "10",
+        text: "¿Qué sucede con la mayor parte del líquido pulmonar al nacer?",
+        options: {
+          a: "Se convierte en surfactante",
+          b: "Permanece dentro de los pulmones",
+          c: "Se reabsorbe",
+          d: "Se transforma en sangre"
+        },
+        answer: "c",
+        rationale: "Al nacimiento, la mayor parte del líquido intraalveolar fetal se elimina mediante reabsorción hacia los capilares pulmonares y linfáticos (además de una fracción expulsada por vía aérea)."
+      },
+
+      // ---------------- TEMA 7.5 (10 preguntas) ----------------
+      {
+        id: "7.5-1",
+        topic: "7.5",
+        numLabel: "1",
+        text: "¿Qué es la atresia esofágica?",
+        options: {
+          a: "Una inflamación del estómago.",
+          b: "Una interrupción de la continuidad del esófago.",
+          c: "Una alteración del intestino grueso.",
+          d: "Un crecimiento anormal de los pulmones."
+        },
+        answer: "b",
+        rationale: "La atresia esofágica es una malformación congénita caracterizada por la interrupción de la luz/continuidad del esófago (frecuentemente un segmento superior ciego y otro inferior)."
+      },
+      {
+        id: "7.5-2",
+        topic: "7.5",
+        numLabel: "2",
+        text: "¿Cuál es el tipo más frecuente de atresia esofágica?",
+        options: {
+          a: "Tipo A.",
+          b: "Tipo B.",
+          c: "Tipo C.",
+          d: "Tipo E"
+        },
+        answer: "c",
+        rationale: "La atresia esofágica con fístula traqueoesofágica distal (clásicamente Tipo C en la clasificación de Gross) es la variante más frecuente (alrededor del 85% de los casos)."
+      },
+      {
+        id: "7.5-3",
+        topic: "7.5",
+        numLabel: "3",
+        text: "¿Qué caracteriza principalmente a la fístula traqueoesofágica?",
+        options: {
+          a: "La ausencia de formación del diafragma.",
+          b: "Una comunicación anormal entre la tráquea y el esófago.",
+          c: "La obstrucción completa del intestino delgado.",
+          d: "El cierre prematuro del tubo neural."
+        },
+        answer: "b",
+        rationale: "La fístula traqueoesofágica consiste en un trayecto o comunicación anómala entre la tráquea y el esófago, secundaria a una tabicación incompleta del intestino anterior."
+      },
+      {
+        id: "7.5-4",
+        topic: "7.5",
+        numLabel: "4",
+        text: "¿Cuál es la función del tabique traqueoesofágico durante el desarrollo embrionario?",
+        options: {
+          a: "Separar el conducto respiratorio del digestivo.",
+          b: "Formar el tendón central del diafragma.",
+          c: "Originar las asas intestinales.",
+          d: "Conectar el esófago con el estómago."
+        },
+        answer: "a",
+        rationale: "El tabique traqueoesofágico separa la vía respiratoria ventral (laringe/tráquea) del conducto digestivo dorsal (esófago)."
+      },
+      {
+        id: "7.5-5",
+        topic: "7.5",
+        numLabel: "5",
+        text: "¿Qué característica presenta la fístula traqueoesofágica tipo E o tipo H?",
+        options: {
+          a: "El esófago presenta dos extremos cerrados.",
+          b: "Existe una comunicación proximal y otra distal.",
+          c: "El esófago conserva su continuidad, pero existe comunicación con la tráquea.",
+          d: "La parte inferior del esófago termina en un fondo de saco."
+        },
+        answer: "c",
+        rationale: "En la fístula traqueoesofágica en 'H' (Tipo E), el esófago es continuo hasta el estómago pero presenta una comunicación fistulosa con la tráquea."
+      },
+      {
+        id: "7.5-6",
+        topic: "7.5",
+        numLabel: "6",
+        text: "¿Cuál de las siguientes manifestaciones clínicas puede aparecer en un recién nacido con fístula traqueoesofágica?",
+        options: {
+          a: "Sialorrea, tos y atragantamiento durante la alimentación.",
+          b: "Ausencia de movimientos intestinales por falta de diafragma.",
+          c: "Aumento del tamaño de los alvéolos pulmonares.",
+          d: "Disminución de la cantidad de líquido amniótico."
+        },
+        answer: "a",
+        rationale: "El paso de secreciones orofaríngeas o leche hacia la vía aérea y la dificultad para deglutir provocan sialorrea excesiva, tos, cianosis o atragantamiento con las tomas."
+      },
+      {
+        id: "7.5-7",
+        topic: "7.5",
+        numLabel: "7",
+        text: "¿Por qué puede presentarse polihidramnios durante el embarazo cuando existe atresia esofágica?",
+        options: {
+          a: "Porque el feto produce una cantidad excesiva de orina.",
+          b: "Porque el feto no puede deglutir y transportar normalmente el líquido amniótico hacia el estómago e intestino.",
+          c: "Porque el diafragma permite el paso de las vísceras abdominales al tórax.",
+          d: "Porque existe una comunicación entre la tráquea y los bronquios."
+        },
+        answer: "b",
+        rationale: "El feto normalmente deglute líquido amniótico para su absorción intestinal; la obstrucción esofágica impide este tránsito y favorece la acumulación de líquido amniótico (polihidramnios)."
+      },
+      {
+        id: "7.5-8",
+        topic: "7.5",
+        numLabel: "8",
+        text: "¿Cuál es la causa principal de la hernia diafragmática congénita ?",
+        options: {
+          a: "La falta de formación del tabique traqueoesofágico.",
+          b: "El cierre incompleto de uno o ambos conductos pericardioperitoneales.",
+          c: "La interrupción del flujo sanguíneo del intestino.",
+          d: "La ausencia de formación del divertículo respiratorio."
+        },
+        answer: "b",
+        rationale: "La hernia diafragmática congénita se debe principalmente a la falta de fusión o cierre incompleto de la membrana pleuroperitoneal / conducto pericardioperitoneal, permitiendo el paso de vísceras abdominales al tórax."
+      },
+      {
+        id: "7.5-9",
+        topic: "7.5",
+        numLabel: "9",
+        text: "¿En qué región del diafragma se localiza la hernia de Bochdalek?",
+        options: {
+          a: "En el trígono esternocostal.",
+          b: "En la región central del tendón.",
+          c: "En la región posterolateral del diafragma.",
+          d: "En la abertura del esófago."
+        },
+        answer: "c",
+        rationale: "La hernia de Bochdalek se localiza en la región posterolateral del diafragma (más frecuente del lado izquierdo) y es la forma más común de hernia diafragmática congénita."
+      },
+      {
+        id: "7.5-10",
+        topic: "7.5",
+        numLabel: "10",
+        text: "¿Qué consecuencia produce la hipoplasia pulmonar asociada a la hernia diafragmática congénita?",
+        options: {
+          a: "Aumento del número total de alvéolos.",
+          b: "Disminución de la superficie de intercambio gaseoso y desarrollo de hipertensión pulmonar persistente.",
+          c: "Crecimiento excesivo de los bronquiolos terminales.",
+          d: "Aumento del tamaño del lecho vascular pulmonar."
+        },
+        answer: "b",
+        rationale: "La compresión por vísceras abdominales en el tórax limita el crecimiento pulmonar (hipoplasia con menor ramificación y superficie alveolar) e induce remodelado vascular e hipertensión pulmonar persistente del recién nacido."
+      },
+
+      // ---------------- TEMA 8.1 (10 preguntas) ----------------
+      {
+        id: "8.1-1",
+        topic: "8.1",
+        numLabel: "1",
+        text: "¿Cómo se llaman las agrupaciones celulares del pronefro?",
+        options: {
+          a: "Cápsulas renales",
+          b: "Podocitos",
+          c: "Mesonéfrones",
+          d: "Nefrotomas"
+        },
+        answer: "d",
+        rationale: "En la región cervical, el pronefro está representado por grupos de células dispuestos en segmentos llamados nefrotomas, que son vestigiales y regresan pronto."
+      },
+      {
+        id: "8.1-2",
+        topic: "8.1",
+        numLabel: "2",
+        text: "¿Cómo describe el material las unidades renales del pronefro?",
+        options: {
+          a: "Filtradoras completas",
+          b: "Glomerulos maduros",
+          c: "Túbulos defimitivos",
+          d: "Unidades renales muy primitivas"
+        },
+        answer: "d",
+        rationale: "Las unidades excretoras del pronefro son rudimentarias y primitivas, no funcionales en el ser humano, y degeneran rápidamente."
+      },
+      {
+        id: "8.1-3",
+        topic: "8.1",
+        numLabel: "3",
+        text: "¿Cuál sistema dará lugar a los riñones definitivos?",
+        options: {
+          a: "Mesonefros",
+          b: "Pronefros",
+          c: "Metanefros",
+          d: "Ninguno de los anteriores"
+        },
+        answer: "c",
+        rationale: "El metanefros (yema ureteral + blastema metanéfrico) aparece en la quinta semana y origina los riñones permanentes."
+      },
+      {
+        id: "8.1-4",
+        topic: "8.1",
+        numLabel: "4",
+        text: "¿Cuáles son las estructuras fundamentales que se forman a partir del metanefros?",
+        options: {
+          a: "Blastema metanéfrico y la yema ureteral",
+          b: "Mesénquima metanéfrico",
+          c: "Yema ureteral",
+          d: "Nefronas"
+        },
+        answer: "a",
+        rationale: "El riñón metanéfrico se desarrolla a partir de la interacción inductiva entre la yema ureteral (sistema colector) y el blastema/mesénquima metanéfrico (nefronas)."
+      },
+      {
+        id: "8.1-5",
+        topic: "8.1",
+        numLabel: "5",
+        text: "Más allá de eliminar desechos metabólicos, ¿Qué otras funciones realiza el riñón?",
+        options: {
+          a: "Intercambiar oxígeno y dióxido de carbono en el torrente sanguíneo",
+          b: "Secretar insulina y glucagón para regular los niveles de azúcar en la sangre",
+          c: "Almacenar y concentrar la orina antes de ser expulsada del cuerpo",
+          d: "Regular el volúmen, la toxicidad y la composición química del líquido extracelular gracias a sus unidades funcionales"
+        },
+        answer: "d",
+        rationale: "Las nefronas mantienen la homeostasis regulando el volumen hídrico, el equilibrio electrolítico y ácido-base, la osmolaridad y la composición del líquido extracelular."
+      },
+      {
+        id: "8.1-6",
+        topic: "8.1",
+        numLabel: "6",
+        text: "En etapas iniciales, los conductos excretores de ambos sistemas (urinario y genital) desembocan en una cavidad común llamada:",
+        options: {
+          a: "Cavidad Pericárdica",
+          b: "Cavidad Celómica",
+          c: "Cavidad Cloacal"
+        },
+        answer: "c",
+        rationale: "Inicialmente, los conductos urinarios y genitales desembocan en la cloaca, una cámara endodérmica común que luego es tabicada por el tabique urorrectal."
+      },
+      {
+        id: "8.1-7",
+        topic: "8.1",
+        numLabel: "7",
+        text: "Si el crecimiento corporal caudal y la disminución de la curvatura embrionaria son insuficientes durante el ascenso renal, ¿qué es más probable encontrar respecto a la posición y orientación del riñón?",
+        options: {
+          a: "Que permanezca en la pelvis y conserve su hilio hacia ventral, al no completar el recorrido asociado a su rotación medial de $90^{\\circ}$.",
+          b: "Que alcance la región lumbar pero gire en sentido inverso, orientando su hilio hacia dorsal.",
+          c: "Que quede fijado por su polo superior a la aorta abdominal, impidiendo su giro hacia la línea media.",
+          d: "Que se detenga en la pelvis tras completar un giro de $180^{\\circ}$ hacia lateral por presión de la vejiga."
+        },
+        answer: "a",
+        rationale: "El ascenso aparente del riñón desde la pelvis hasta el abdomen se acompaña de una rotación medial de 90° del hilio (de ventral a medial); si no asciende adecuadamente, puede permanecer ectópico en la pelvis con rotación incompleta (hilio ventral)."
+      },
+      {
+        id: "8.1-8",
+        topic: "8.1",
+        numLabel: "8",
+        text: "Si un adulto presenta múltiples arterias renales (además de la principal) sin síntomas, ¿qué proceso embrionario explica este hallazgo?",
+        options: {
+          a: "Un giro excesivo sobre su eje que desplazó vasos ventrales hacia la cara medial. b)",
+          b: "La persistencia de vasos inferiores temporales que debieron degenerar conforme el riñón ascendía.",
+          c: "Un crecimiento caudal lento que obligó a crear ramas nuevas por falta de oxígeno.",
+          d: "Una detención pélvica contra una arteria mesentérica que conservó su riego inicial."
+        },
+        answer: "b",
+        rationale: "Durante su migración craneal, el riñón recibe sucesivamente ramas arteriales desde la aorta y normalmente involucionan las inferiores; la persistencia de arterias embrionarias inferiores origina arterias renales accesorias/múltiples."
+      },
+      {
+        id: "8.1-9",
+        topic: "8.1",
+        numLabel: "9",
+        text: "¿En qué regiones del embrión se ubica el mesonefro y qué estructuras forman parte de su anatomía microscópica?",
+        options: {
+          a: "Región cervical; nefrotomas y conducto pronéfrico en degeneración",
+          b: "Regiones torácica y lumbar superior; corpúsculos mesonéfricos, túbulos mesonéfricos y conducto mesonéfrico (de Wolff)",
+          c: "Región sacra/pélvica; yema ureteral y blastema metanéfrico",
+          d: "Región torácica inferior y sacra; glomérulo, cápsula de Bowman y túbulos colectores"
+        },
+        answer: "b",
+        rationale: "El mesonefro se sitúa en las regiones torácica y lumbar superior (mesodermo intermedio) y posee corpúsculos mesonéfricos, túbulos mesonéfricos y el conducto mesonéfrico o de Wolff."
+      },
+      {
+        id: "8.1-10",
+        topic: "8.1",
+        numLabel: "10",
+        text: "¿Qué ocurre con el conducto mesonéfrico (de Wolff) en el sexo masculino y en el femenino?",
+        options: {
+          a: "Persiste en el sexo masculino originando conductillos eferentes, epidídimo y conducto deferente, mientras que en el sexo femenino regresan y desaparecen la mayor parte de los túbulos y el conducto de Wolff",
+          b: "Regresa y desaparece en ambos sexos al iniciarse el metanefros en la 5.ª semana",
+          c: "Origina el útero y las tubas uterinas en el sexo femenino y desaparece en el sexo masculino",
+          d: "Persiste en el sexo femenino como túbulos colectores y degenera por completo en el sexo masculino"
+        },
+        answer: "a",
+        rationale: "En el varón, el conducto mesonéfrico persiste por acción androgénica para formar vías genitales masculinas (epidídimo, conducto deferente, conducto eyaculador), mientras que en la mujer involuciona en gran medida."
+      },
+
+      // ---------------- TEMA 8.2 (10 preguntas) ----------------
+      {
+        id: "8.2-1",
+        topic: "8.2",
+        numLabel: "1",
+        text: "¿Qué estructura divide la cloaca en una región anterior urogenital y otra posterior anorrectal?",
+        options: {
+          a: "El conducto de Wolff",
+          b: "El tabique urorrectal",
+          c: "El ligamento umbilical medio",
+          d: "El divertículo metanéfrico"
+        },
+        answer: "b",
+        rationale: "El tabique urorrectal (una cuña de mesodermo entre el conducto anorrectal y el seno urogenital) crece caudalmente hasta la membrana cloacal y divide la cloaca."
+      },
+      {
+        id: "8.2-2",
+        topic: "8.2",
+        numLabel: "2",
+        text: "¿De qué estructura se origina la yema ureteral (o divertículo metanéfrico) durante la quinta semana?",
+        options: {
+          a: "De la porción fálica del seno urogenital",
+          b: "Del extremo caudal del conducto mesonéfrico (de Wolff)",
+          c: "De la alantoides en su porción superior",
+          d: "Del mesodermo del cuerpo del periné"
+        },
+        answer: "b",
+        rationale: "La yema ureteral brota como una evaginación cerca del extremo caudal del conducto mesonéfrico (de Wolff) hacia el blastema metanéfrico."
+      },
+      {
+        id: "8.2-3",
+        topic: "8.2",
+        numLabel: "3",
+        text: "En el adulto, ¿en qué se convierte el uraco tras la obliteración de la luz de la alantoides?",
+        options: {
+          a: "En el trígono vesical",
+          b: "En el músculo detrusor",
+          c: "En el ligamento umbilical medio",
+          d: "En la uretra membranosa"
+        },
+        answer: "c",
+        rationale: "Tras obliterarse la luz alantoidea entre el ápice de la vejiga y el ombligo, el cordón fibroso resultante constituye el uraco o ligamento umbilical medio."
+      },
+      {
+        id: "8.2-4",
+        topic: "8.2",
+        numLabel: "4",
+        text: "¿Qué ocurre con el revestimiento del trígono vesical a lo largo del desarrollo?",
+        options: {
+          a: "Es de origen ectodérmico desde el inicio y no cambia",
+          b: "Inicialmente se asocia a los conductos mesonéfricos (mesodérmico), pero luego es reemplazado por epitelio endodérmico",
+          c: "Se forma exclusivamente a partir del mesénquima del diafragma urogenital",
+          d: "Deriva directamente de la alantoides y conserva su luz permeable"
+        },
+        answer: "b",
+        rationale: "La incorporación de la porción caudal de los conductos mesonéfricos aporta inicialmente epitelio mesodérmico en el trígono vesical, que posteriormente es sustituido por epitelio endodérmico del seno urogenital."
+      },
+      {
+        id: "8.2-5",
+        topic: "8.2",
+        numLabel: "5",
+        text: "¿Cuál es el destino general del conducto mesonéfrico (de Wolff) en el desarrollo sexual masculino y femenino?",
+        options: {
+          a: "Persiste en el varón por acción de la testosterona y degenera en la mujer (pudiendo quedar restos como los conductos de Gartner)",
+          b: "Degenera en ambos sexos y es sustituido por el conducto de Müller",
+          c: "Persiste en la mujer para formar la uretra femenina y degenera en el varón",
+          d: "Forma la próstata en el varón y las glándulas de Bartholin en la mujer"
+        },
+        answer: "a",
+        rationale: "Estimulado por la testosterona en el feto masculino, el conducto de Wolff se conserva y forma conductos genitales masculinos; en el femenino regresa, aunque pueden persistir vestigios como los conductos de Gartner."
+      },
+      {
+        id: "8.2-6",
+        topic: "8.2",
+        numLabel: "6",
+        text: "¿Qué diferencia principal existe entre el esfínter uretral interno y el externo ?",
+        options: {
+          a: "El interno es estriado y voluntario; el externo es liso e involuntario",
+          b: "Ambos son de músculo liso y dependen del nervio pudendo",
+          c: "El interno es de músculo liso e involuntario (cuello vesical/uretra proximal); el externo es estriado y voluntario (inervado por el nervio pudendo)",
+          d: "El interno solo existe en el varón y el externo solo en la mujer"
+        },
+        answer: "c",
+        rationale: "El esfínter uretral interno corresponde a músculo liso involuntario en el cuello vesical/uretra proximal, mientras que el externo está formado por músculo estriado voluntario inervado por el nervio pudendo."
+      },
+      {
+        id: "8.2-7",
+        topic: "8.2",
+        numLabel: "7",
+        text: "¿Cuál es una de las causas descritas para la duplicación ureteral?",
+        options: {
+          a: "División prematura o migración anormal del brote ureteral",
+          b: "Cierre completo del uraco antes del nacimiento",
+          c: "Fusión excesiva de los pliegues labioescrotales",
+          d: "Falta de formación de la membrana anal"
+        },
+        answer: "a",
+        rationale: "La división temprana o precoz de la yema/brote ureteral (o el desarrollo de dos brotes) produce uréter bífido o duplicación ureteral completa/incompleta."
+      },
+      {
+        id: "8.2-8",
+        topic: "8.2",
+        numLabel: "8",
+        text: "¿Qué caracteriza a las hipospadias en comparación con las episódicas?",
+        options: {
+          a: "En el hipospadias la uretra se abre en la parte inferior del pene por fallo en la fusión de los pliegues uretrales; en el epispadias se abre en la parte superior/dorsal o cerca/encima del clítoris",
+          b: "En el hipospadias la uretra se abre en la parte superior del pene; en el epispadias se abre en la parte inferior",
+          c: "El hipospadias se debe a la persistencia de la alantoides y el epispadias a la invaginación de la vejiga",
+          d: "Ambos ocurren únicamente en la mujer por ausencia de andrógenos"
+        },
+        answer: "a",
+        rationale: "En el hipospadias el meato uretral desemboca en la cara ventral/inferior del pene por fusión incompleta de los pliegues uretrales; en el epispadias (referido aquí como 'episódicas' en el banco) la abertura se sitúa en la cara dorsal del pene o cerca/encima del clítoris."
+      },
+      {
+        id: "8.2-9",
+        topic: "8.2",
+        numLabel: "9",
+        text: "¿Cuál es la función principal del tabique urorrectal durante el desarrollo embrionario?",
+        options: {
+          a: "Formar directamente la vejiga urinaria.",
+          b: "Dividir la cloaca en el seno urogenital primitivo y el conducto anorrectal.",
+          c: "Dar origen a los riñones.",
+          d: "Formar el conducto anal por completo."
+        },
+        answer: "b",
+        rationale: "El tabique urorrectal separa la cloaca en el seno urogenital primitivo (anterior) y el conducto anorrectal (posterior)."
+      },
+      {
+        id: "8.2-10",
+        topic: "8.2",
+        numLabel: "10",
+        text: "¿Cuál es el origen embrionario del conducto anal?",
+        options: {
+          a: "Se origina únicamente del mesodermo.",
+          b: "Se forma a partir del seno urogenital.",
+          c: "Se desarrolla a partir del endodermo y el ectodermo, que forman sus dos porciones."
+        },
+        answer: "c",
+        rationale: "El conducto anal tiene un origen dual: sus dos tercios superiores derivan del endodermo del intestino posterior y su tercio inferior se forma a partir del ectodermo de la fosita/proctodeo anal."
+      },
+
+      // ---------------- TEMA 8.3 (10 preguntas) ----------------
+      {
+        id: "8.3-1",
+        topic: "8.3",
+        numLabel: "1",
+        text: "Proceso biológico, “complejo y altamente regulado que determina la diferenciación de un embrión genéticamente indiferenciado:",
+        options: {
+          a: "Diferenciación de genitales internos",
+          b: "Formación y migración de células germinales",
+          c: "Desarrollo sexual",
+          d: "Cascada de diferenciación testicular"
+        },
+        answer: "c",
+        rationale: "El desarrollo sexual abarca los procesos regulados que conducen a la diferenciación gonadal, ductal y genital a partir de un esbozo inicialmente indiferenciado."
+      },
+      {
+        id: "8.3-2",
+        topic: "8.3",
+        numLabel: "2",
+        text: "¿Qué enzima y hormona son indispensables para que los pliegues uretrales y labioescrotales se fusionen formando el pene y el escroto entre las semanas 8 y 12?",
+        options: {
+          a: "Aromatasa y estradiol",
+          b: "5a-reductasa tipo 2 y dihidrotestosterona (DHT)",
+          c: "21-hidroxilasa y cortisol",
+          d: "Hormona anti mülleriana (AMH) y testosterona libre"
+        },
+        answer: "b",
+        rationale: "La enzima 5α-reductasa tipo 2 convierte la testosterona en dihidrotestosterona (DHT), andrógeno indispensable para la masculinización de los genitales externos (elongación fálica y fusión uretro-labioescrotal)."
+      },
+      {
+        id: "8.3-3",
+        topic: "8.3",
+        numLabel: "3",
+        text: "¿En qué estructura y periodo del desarrollo embrionario humano se especifican las células germinales primordiales (CGP)?",
+        options: {
+          a: "Mesodermo intermedio entre la 4.ª y $6.^{a}$ semana",
+          b: "Epiblasto en la pared del saco vitelino, cerca del alantoides, entre la 2.ª y 3.a semana",
+          c: "Cresta gonadal medial al mesonefros durante la 6.ª y 7.ª semana",
+          d: "Epitelio celómico del intestino anterior alrededor de la 8.ª semana"
+        },
+        answer: "b",
+        rationale: "Las células germinales primordiales se especifican a partir del epiblasto y se localizan en la pared del saco vitelino cerca de la alantoides durante la segunda/tercera semana antes de migrar a las crestas gonadales."
+      },
+      {
+        id: "8.3-4",
+        topic: "8.3",
+        numLabel: "4",
+        text: "¿Cuál de las siguientes opciones describe con precisión la función y relación entre los factores moleculares de la diferenciación gonadal?",
+        options: {
+          a: "SRY activa SOX9 para impulsar a las células de Sertoli y reprimir WNT4, mientras que WNT4 y RSPO1 promueven la vía ovárica y FOXL2 diferencia, evitando la reactivación de programas testiculares.",
+          b: "SOX9 activa SRY para impulsar a las células de Sertoli y reprimir FOXL2, mientras que FOXL2 y RSPO1 promueven la vía ovárica y WNT4 diferencia, evitando la reactivación de programas testiculares.",
+          c: "SRY activa FOXL2 para impulsar a las células de Sertoli y reprimir RSPO1, mientras que SOX9 y WNT4 promueven la vía ovárica y RSPO1 diferencia, evitando la reactivación de programas testiculares.",
+          d: "RSPO1 activa SOX9 para impulsar a las células de Sertoli y reprimir SRY, mientras que SRY y FOXL2 promueven la vía ovárica y WNT4 diferencia, evitando la reactivación de programas testiculares."
+        },
+        answer: "a",
+        rationale: "En la vía testicular, SRY y SOX9 dirigen la diferenciación de las células de Sertoli e inhiben factores pro-ováricos como WNT4; en la vía ovárica, WNT4/RSPO1 y FOXL2 sostienen el programa ovárico y antagonizan SOX9."
+      },
+      {
+        id: "8.3-5",
+        topic: "8.3",
+        numLabel: "5",
+        text: "Dan origen a estructuras genitales internas como el epidídimo, conducto deferente, conducto eyaculador, etc. :",
+        options: {
+          a: "Conductos de Wolff",
+          b: "Conductos de Müller",
+          c: "Gónada bipotencial",
+          d: "Tubérculo genital"
+        },
+        answer: "a",
+        rationale: "Los conductos mesonéfricos (de Wolff) originan el conducto del epidídimo, el conducto deferente, las vesículas seminales y los conductos eyaculadores en el varón."
+      },
+      {
+        id: "8.3-6",
+        topic: "8.3",
+        numLabel: "6",
+        text: "¿Cuál es la estructura embrionaria que da origen tanto al pene como al clítoris?",
+        options: {
+          a: "Pliegues uretrales.",
+          b: "Prominencias labioscrotales.",
+          c: "Tubérculo genital.",
+          d: "Conductos de Müller."
+        },
+        answer: "c",
+        rationale: "El tubérculo genital es el primordio fálico común de los genitales externos que se elonga para formar el pene en el varón y origina el clítoris en la mujer."
+      },
+      {
+        id: "8.3-7",
+        topic: "8.3",
+        numLabel: "7",
+        text: "¿Qué ocurre en el síndrome de insensibilidad a andrógenos (AIS)?",
+        options: {
+          a: "Falta de conversión de testosterona a DHT desde la semana 9",
+          b: "Receptor androgénico inactivo con genitales femeninos y sin útero",
+          c: "Exceso de andrógenos suprarrenales en 46,XX",
+          d: "Tejido ovárico y testicular en la misma gónada"
+        },
+        answer: "b",
+        rationale: "En el síndrome de insensibilidad completa a andrógenos (46,XY), las mutaciones del receptor androgénico impiden la respuesta a andrógenos, resultando en fenotipo femenino con genitales externos femeninos, testículos presentes y ausencia de útero/conductos müllerianos por acción de la AMH."
+      },
+      {
+        id: "8.3-8",
+        topic: "8.3",
+        numLabel: "8",
+        text: "¿Cuál es el eje endocrino que permite la maduración gonadal y la diferenciación sexual del embrión?",
+        options: {
+          a: "Eje cardiovascular",
+          b: "Eje hipotálamo hipófiso-gonadal fetal",
+          c: "Eje hipófiso-cerebral fetal",
+          d: "Eje hipotálamo vertebral-gonada"
+        },
+        answer: "b",
+        rationale: "El eje hipotálamo-hipófiso-gonadal fetal regula la secreción hormonal gonadal necesaria para el desarrollo y maduración sexual."
+      },
+      {
+        id: "8.3-9",
+        topic: "8.3",
+        numLabel: "9",
+        text: "¿Durante qué semana gestacional comienza el desarrollo sexual del embrión?",
+        options: {
+          a: "Semana 9-10",
+          b: "Semana 14",
+          c: "Semana 2",
+          d: "Semana 4-5"
+        },
+        answer: "d",
+        rationale: "Los esbozos gonadales y los conductos genitales comienzan a constituirse alrededor de la cuarta a quinta semana (etapa indiferenciada inicial antes de la diferenciación gonadal alrededor de la séptima semana)."
+      },
+      {
+        id: "8.3-10",
+        topic: "8.3",
+        numLabel: "10",
+        text: "¿Cuál es una ventaja clave de la exploración quirúrgica en neonatos con genitales ambiguos?",
+        options: {
+          a: "Evita tomar biopsias o cariotipos tisulares",
+          b: "Elimina siempre el riesgo de gonadoblastoma",
+          c: "Identifica estructuras y previene resecciones indebidas o pasar por alto tejido de riesgo",
+          d: "Sustituye por completo la valoración anatómica urogenital"
+        },
+        answer: "c",
+        rationale: "Cuando está indicada dentro de un abordaje multidisciplinario, la exploración quirúrgica permite identificar con precisión las estructuras internas/gonadales y evitar extirpaciones inadecuadas u omitir gónadas con riesgo neoplásico."
+      },
+
+      // ---------------- TEMA 8.4 (10 preguntas) ----------------
+      {
+        id: "8.4-1",
+        topic: "8.4",
+        numLabel: "1",
+        text: "¿En qué momento se establece la determinación sexual cromosómica y qué ocurre de inmediato a nivel morfológico?",
+        options: {
+          a: "En la quinta semana; sin cambios morfológicos inmediatos",
+          b: "En la fecundación; sin cambios morfológicos visibles inmediatos",
+          c: "En la fecundación; con condensación medular inmediata",
+          d: "En la séptima semana; sin cambios morfológicos visibles inmediatos"
+        },
+        answer: "b",
+        rationale: "El sexo cromosómico se establece en el momento de la fecundación según el espermatozoide fecundante (X o Y), sin que existan diferencias morfológicas gonadales visibles de inmediato."
+      },
+      {
+        id: "8.4-2",
+        topic: "8.4",
+        numLabel: "2",
+        text: "¿Qué función central cumple FOXL2 en la vía ovárica (46,XX)?",
+        options: {
+          a: "Activa SOX9 y promueve la diferenciación de soporte.",
+          b: "Induce la regresión de conductos de Wolff y mantiene la identidad ovárica",
+          c: "Reprime WNT4 y estimula la foliculogénesis temprana",
+          d: "Reprime SOX9 y mantiene la identidad ovárica"
+        },
+        answer: "d",
+        rationale: "FOXL2 es un factor clave para la diferenciación de las células de la granulosa y el mantenimiento de la identidad ovárica, reprimiendo la expresión de SOX9."
+      },
+      {
+        id: "8.4-3",
+        topic: "8.4",
+        numLabel: "3",
+        text: "¿Qué secuencia forma el canal vaginal y cuál es el origen embrionario de su epitelio?",
+        options: {
+          a: "Bulbos sinovaginales forman placa sólida que se canaliza; epitelio endodérmico",
+          b: "Bulbos sinovaginales forman placa sólida que se canaliza; epitelio mesodérmico",
+          c: "Conductos de Wolff canalizados forman la luz; epitelio endodérmico",
+          d: "Seno urogenital posterior forma el canal sin placa sólida; epitelio ectodérmico"
+        },
+        answer: "a",
+        rationale: "Los bulbos sinovaginales (evaginaciones del seno urogenital) proliferan formando la lámina vaginal sólida que posteriormente se canaliza para constituir la porción inferior/mayor parte del epitelio vaginal de origen endodérmico."
+      },
+      {
+        id: "8.4-4",
+        topic: "8.4",
+        numLabel: "4",
+        text: "¿Cómo se llaman las gónadas durante las primeras semanas del desarrollo embrionario cuando aún no se distinguen como ovarios o testículos?",
+        options: {
+          a: "Gónadas maduras",
+          b: "Gónadas bipotenciales",
+          c: "Gónadas germinales",
+          d: "Gónadas ectópicas"
+        },
+        answer: "b",
+        rationale: "Durante la fase indiferenciada inicial, las gónadas se denominan gónadas bipotenciales porque tienen la capacidad de desarrollarse como testículos o como ovarios."
+      },
+      {
+        id: "8.4-5",
+        topic: "8.4",
+        numLabel: "5",
+        text: "¿Qué hormona secretada por las células de Sertoli provoca la regresión de los conductos de Müller en el embrión masculino?",
+        options: {
+          a: "Testosterona",
+          b: "Dihidrotestosterona (DHT)",
+          c: "Hormona anti mülleriana (AMH)",
+          d: "Estradiol"
+        },
+        answer: "c",
+        rationale: "Las células de Sertoli secretan hormona antimülleriana (AMH o sustancia inhibidora mülleriana), que induce la regresión de los conductos paramesonéfricos (de Müller) en el embrión masculino."
+      },
+      {
+        id: "8.4-6",
+        topic: "8.4",
+        numLabel: "6",
+        text: "¿Qué efecto produce la AMH secretada por las células de Sertoli entre las semanas 7 y 8?",
+        options: {
+          a: "Estimula conductos de Wolff e inhibe conductos de Müller",
+          b: "Induce apoptosis y regresión de los conductos de Müller",
+          c: "Induce apoptosis y regresión de los conductos de Wolff",
+          d: "Convierte testosterona en DHT y provoca regresión mülleriana"
+        },
+        answer: "b",
+        rationale: "La AMH actúa sobre los conductos de Müller entre las semanas 7 y 8 desencadenando su regresión/apoptosis para impedir el desarrollo de útero y trompas en el varón."
+      },
+      {
+        id: "8.4-7",
+        topic: "8.4",
+        numLabel: "7",
+        text: "¿En qué fase permanecen detenidos los ovocitos primarios en la vida fetal y qué división completan antes de cada ovulación?",
+        options: {
+          a: "Diploteno de profase I; completan meiosis I antes de cada ovulación",
+          b: "Metafase II; completan meiosis I antes de cada ovulación",
+          c: "Diploteno de profase I; completan meiosis II antes de cada ovulación",
+          d: "Paquiteno de profase I; completan meiosis I tras la fecundación"
+        },
+        answer: "a",
+        rationale: "Los ovocitos primarios entran en profase de la primera división meiótica durante la vida fetal y quedan detenidos en el estadio de diploteno (dictioteno), reanudando y completando la meiosis I poco antes de la ovulación."
+      },
+      {
+        id: "8.4-8",
+        topic: "8.4",
+        numLabel: "8",
+        text: "¿Cómo se conforma inicialmente la reserva ovárica en un embrión 46,XX?",
+        options: {
+          a: "Cordones corticales degeneran; ovogonias quedan en mitosis",
+          b: "Cordones medulares persisten; ovocitos quedan en profase II",
+          c: "Cordones medulares forman túbulos seminíferos sin meiosis",
+          d: "Cordones medulares degeneran; ovogonias inician meiosis y forman folículos primordiales con células foliculares"
+        },
+        answer: "d",
+        rationale: "En el ovario fetal, los cordones medulares regresan, los cordones corticales se fragmentan en cúmulos que rodean a las ovogonias (células foliculares), y los ovocitos primarios inician la meiosis I formando folículos primordiales."
+      },
+      {
+        id: "8.4-9",
+        topic: "8.4",
+        numLabel: "9",
+        text: "¿Durante qué semanas del desarrollo embrionario se habla de una etapa indiferenciada en las gónadas?",
+        options: {
+          a: "Semanas 25 a 35",
+          b: "Semanas 10 a 14",
+          c: "Semanas 1 a 6",
+          d: "Semanas 16 a 20"
+        },
+        answer: "c",
+        rationale: "Las gónadas permanecen morfológicamente indiferenciadas durante las primeras seis semanas aproximadamente (semanas 1 a 6), iniciando su diferenciación histológica hacia la séptima semana."
+      },
+      {
+        id: "8.4-10",
+        topic: "8.4",
+        numLabel: "10",
+        text: "¿Qué hormona producen las células de Leydig a partir de aproximadamente la octava semana?",
+        options: {
+          a: "Testosterona",
+          b: "Progesterona",
+          c: "Estradiol",
+          d: "Hormona antimülleriana"
+        },
+        answer: "a",
+        rationale: "Las células intersticiales de Leydig comienzan a sintetizar y secretar testosterona alrededor de la octava semana, estimulando los conductos mesonéfricos y la virilización."
+      },
+
+      // ---------------- TEMA 8.5 (10 preguntas) ----------------
+      {
+        id: "8.5-1",
+        topic: "8.5",
+        numLabel: "1",
+        text: "¿De qué capa germinativa se origina principalmente la epidermis?",
+        options: {
+          a: "Del mesodermo lateral.",
+          b: "De la superficie general del ectodermo.",
+          c: "Del endodermo faríngeo.",
+          d: "De la cresta neural."
+        },
+        answer: "b",
+        rationale: "La epidermis se origina a partir del ectodermo superficial (ectodermo general), mientras que la dermis se forma principalmente a partir del mesodermo."
+      },
+      {
+        id: "8.5-2",
+        topic: "8.5",
+        numLabel: "2",
+        text: "¿De qué estructura embrionaria provienen los melanocitos que dan origen al sistema pigmentario?",
+        options: {
+          a: "Del tubo neural.",
+          b: "Del mesodermo paraxial.",
+          c: "De la cresta neural.",
+          d: "Del peridermo."
+        },
+        answer: "c",
+        rationale: "Los melanoblastos derivan de células de la cresta neural que migran hacia la epidermis y los folículos pilosos para diferenciarse en melanocitos productores de melanina."
+      },
+      {
+        id: "8.5-3",
+        topic: "8.5",
+        numLabel: "3",
+        text: "¿Qué es el peridermo y con qué sustancia contribuye a formarse al desprenderse entre las semanas 20 y 26?",
+        options: {
+          a: "Es una capa queratinizada definitiva que forma la dermis reticular.",
+          b: "Es una envoltura transitoria que protege la epidermis inmadura; al desprenderse y unirse al lanugo, sebo y otros desechos, contribuye a formar la vérnix caseosa.",
+          c: "Es un conducto glandular que da origen al sudor apocrino.",
+          d: "Es el esbozo inicial de la placa ungueal."
+        },
+        answer: "b",
+        rationale: "El peridermo es una capa epitelial transitoria que recubre la epidermis fetal en desarrollo; al descamarse junto con secreción sebácea, células epidérmicas y lanugo forma la vérnix caseosa."
+      },
+      {
+        id: "8.5-4",
+        topic: "8.5",
+        numLabel: "4",
+        text: "¿Cuál es el primer tipo de pelo que se desarrolla durante la vida fetal y en qué mes suele caer antes del nacimiento?",
+        options: {
+          a: "El vello terminal; cae en el quinto mes de gestación.",
+          b: "El pelo definitivo; cae en el séptimo mes de gestación.",
+          c: "El lanugo; suele desprenderse o caerse en el octavo mes de gestación.",
+          d: "El pelo lanuginoso secundario; cae en el sexto mes de gestación."
+        },
+        answer: "c",
+        rationale: "El lanugo es el vello fetal fino y pigmentado que aparece hacia el final del primer trimestre/inicio del segundo y habitualmente se desprende antes del nacimiento (alrededor del octavo mes)."
+      },
+      {
+        id: "8.5-5",
+        topic: "8.5",
+        numLabel: "5",
+        text: "¿Qué tipo de secreción realizan las glándulas sebáceas para liberar el sebo?",
+        options: {
+          a: "Secreción merocrina (exocitosis sin pérdida celular).",
+          b: "Secreción apocrina (pérdida del ápice celular).",
+          c: "Secreción holocrina (liberación del sebo por desintegración celular).",
+          d: "Secreción endocrina directa al torrente sanguíneo."
+        },
+        answer: "c",
+        rationale: "Las glándulas sebáceas presentan secreción holocrina: las células glandulares maduras se cargan de lípidos y se desintegran por completo para liberar el sebo."
+      },
+      {
+        id: "8.5-6",
+        topic: "8.5",
+        numLabel: "6",
+        text: "¿Cuál es la función principal de las glándulas sudoríparas ecrinas?",
+        options: {
+          a: "La lubricación de la vaina radicular del pelo.",
+          b: "La termorregulación (mantener estable la temperatura corporal mediante la producción y evaporación del sudor).",
+          c: "La producción de queratina dura para las uñas.",
+          d: "La síntesis de melanina en la capa basal."
+        },
+        answer: "b",
+        rationale: "Las glándulas sudoríparas ecrinas están distribuidas ampliamente en la piel y desempeñan un papel central en la termorregulación mediante la secreción y evaporación del sudor."
+      },
+      {
+        id: "8.5-7",
+        topic: "8.5",
+        numLabel: "7",
+        text: "¿Dónde desemboca el conducto de las glándulas sudoríparas apocrinas?",
+        options: {
+          a: "Directamente en la superficie libre de la epidermis.",
+          b: "En el conducto folicular (asociado al folículo piloso), no directamente en la superficie de la piel.",
+          c: "En el lecho ungueal.",
+          d: "En los vasos linfáticos dérmicos."
+        },
+        answer: "b",
+        rationale: "A diferencia de las glándulas ecrinas, los conductos de las glándulas sudoríparas apocrinas desembocan habitualmente en los folículos pilosos (por encima de la desembocadura de los conductos sebáceos)."
+      },
+      {
+        id: "8.5-8",
+        topic: "8.5",
+        numLabel: "8",
+        text: "¿En qué semana de vida intrauterina inicia aproximadamente el desarrollo embrionario de las uñas?",
+        options: {
+          a: "Alrededor de la semana 4.",
+          b: "Alrededor de la semana 10.",
+          c: "Alrededor de la semana 18.",
+          d: "Alrededor de la semana 28."
+        },
+        answer: "b",
+        rationale: "El desarrollo de las uñas de los dedos de las manos comienza alrededor de la semana 10 (y los pies hacia la semana 14), mediante engrosamientos epidérmicos en las puntas de los dedos."
+      },
+      {
+        id: "8.5-9",
+        topic: "8.5",
+        numLabel: "9",
+        text: "¿Qué malformación congénita se caracteriza por una ausencia localizada de epidermis, dermis y a veces tejido subcutáneo, más frecuente en el vértice del cuero cabelludo?",
+        options: {
+          a: "Ictiosis laminar.",
+          b: "Hipertricosis congénita.",
+          c: "Aplasia cutis congénita.",
+          d: "Alopecia areata fetal."
+        },
+        answer: "c",
+        rationale: "La aplasia cutis congénita se caracteriza por la ausencia focal o localizada de piel (epidermis y dermis, y ocasionalmente tejido subcutáneo), más comúnmente en el vértice del cuero cabelludo."
+      },
+      {
+        id: "8.5-10",
+        topic: "8.5",
+        numLabel: "10",
+        text: "¿A qué condición se le conoce como \"niños mariposa\" por presentar fragilidad extrema de la piel y ampollas ante roces mínimos debido a un defecto en las proteínas de unión dermoepidérmica?",
+        options: {
+          a: "Epidermólisis ampollosa congénita.",
+          b: "Psoriasis pustular congénita.",
+          c: "Xerodermia pigmentosa.",
+          d: "Eritrodermia ictiosiforme."
+        },
+        answer: "a",
+        rationale: "La epidermólisis ampollosa congénita (conocida coloquialmente como 'piel de cristal' o 'niños mariposa') se debe a alteraciones genéticas en proteínas de adhesión de la unión dermoepidérmica que provocan ampollas y erosiones ante traumas mínimos."
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO DE LA APLICACIÓN
+    // =========================================================================
+    const state = {
+      selectedTopic: "ALL",
+      mode: "exam", // "exam" | "study"
+      answers: {}, // questionId -> "a" | "b" | "c" | "d"
+      currentIndex: 0,
+      evaluated: false,
+      showAnswersKey: false,
+      reviewFilter: "all", // "all" | "wrong"
+      elapsedSeconds: 0,
+      timerRunning: true
+    };
+
+    // Obtener preguntas visibles según el filtro de tema (y filtro de errores si está evaluado)
+    function getFilteredQuestions() {
+      let list = state.selectedTopic === "ALL"
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.topic === state.selectedTopic);
+
+      if (state.evaluated && state.reviewFilter === "wrong") {
+        const wrongOnly = list.filter((q) => state.answers[q.id] !== q.answer);
+        if (wrongOnly.length > 0) {
+          return wrongOnly;
+        }
+      }
+      return list;
+    }
+
+    // =========================================================================
+    // TEMPORIZADOR OPCIONAL
+    // =========================================================================
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById("timerDisplay");
+      const btn = document.getElementById("toggleTimerBtn");
+      display.textContent = formatTime(state.elapsedSeconds);
+      btn.textContent = state.timerRunning ? "Pausar" : "Reanudar";
+    }
+
+    setInterval(() => {
+      if (state.timerRunning) {
+        state.elapsedSeconds += 1;
+        updateTimerUI();
+      }
+    }, 1000);
+
+    // =========================================================================
+    // RENDERIZADO DEL PROGRESO, MAPA, PREGUNTA Y RESULTADOS
+    // =========================================================================
+    function updateProgress() {
+      const activeList = getFilteredQuestions();
+      const total = activeList.length;
+      const answeredCount = activeList.filter((q) => Boolean(state.answers[q.id])).length;
+      const pct = total > 0 ? Math.round((answeredCount / total) * 100) : 0;
+
+      document.getElementById("progressText").textContent = `Respondidas: ${answeredCount} de ${total} (${pct}%)`;
+      document.getElementById("progressBar").style.width = `${pct}%`;
+      document.getElementById("mapCounterBadge").textContent = `${answeredCount} / ${total}`;
+
+      const scopeLabel = state.selectedTopic === "ALL"
+        ? "Alcance: Todos los temas"
+        : `Alcance: ${TOPICS[state.selectedTopic]}`;
+      document.getElementById("activeScopeText").textContent = scopeLabel;
+    }
+
+    function renderQuestionMap() {
+      const activeList = getFilteredQuestions();
+      const grid = document.getElementById("questionMapGrid");
+      grid.innerHTML = "";
+
+      activeList.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.title = `${TOPICS[q.topic]} — Pregunta ${q.numLabel}`;
+
+        const isCurrent = idx === state.currentIndex;
+        const userAns = state.answers[q.id];
+        const shouldShowOutcome = state.evaluated || (state.mode === "study" && Boolean(userAns));
+
+        let classes = "h-8 w-full rounded-lg text-xs font-bold border transition cursor-pointer flex items-center justify-center ";
+
+        if (shouldShowOutcome && userAns) {
+          if (userAns === q.answer) {
+            classes += "bg-emerald-500 text-white border-emerald-600 ";
+          } else {
+            classes += "bg-rose-500 text-white border-rose-600 ";
+          }
+        } else if (shouldShowOutcome && !userAns && state.evaluated) {
+          classes += "bg-amber-100 text-amber-900 border-amber-400 dark:bg-amber-900/50 dark:text-amber-200 ";
+        } else if (userAns) {
+          classes += "bg-indigo-100 text-indigo-900 border-indigo-400 dark:bg-indigo-900/50 dark:text-indigo-200 dark:border-indigo-600 ";
+        } else {
+          classes += "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 ";
+        }
+
+        if (isCurrent) {
+          classes += "ring-2 ring-offset-1 ring-teal-600 dark:ring-offset-slate-900 ";
+        }
+
+        btn.className = classes;
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          renderAll();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderCurrentQuestion() {
+      const activeList = getFilteredQuestions();
+      const container = document.getElementById("questionContainer");
+
+      if (activeList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10">
+            <p class="text-base font-semibold text-slate-700 dark:text-slate-200">No hay preguntas que coincidan con el filtro actual.</p>
+            <button type="button" id="resetFilterInsideBtn" class="mt-4 px-4 py-2 rounded-xl bg-teal-600 text-white text-sm font-semibold">
+              Mostrar todas las preguntas
+            </button>
+          </div>
+        `;
+        const btn = document.getElementById("resetFilterInsideBtn");
+        if (btn) {
+          btn.addEventListener("click", () => {
+            state.reviewFilter = "all";
+            state.currentIndex = 0;
+            renderAll();
+          });
+        }
+        return;
+      }
+
+      if (state.currentIndex >= activeList.length) {
+        state.currentIndex = 0;
+      }
+
+      const q = activeList[state.currentIndex];
+      const selectedOption = state.answers[q.id] || null;
+      const showFeedback = state.evaluated || (state.mode === "study" && Boolean(selectedOption));
+      const showKeyBanner = state.showAnswersKey || state.evaluated || (state.mode === "study" && Boolean(selectedOption));
+
+      const optionLetters = ["a", "b", "c", "d"].filter((letKey) => Object.prototype.hasOwnProperty.call(q.options, letKey));
+
+      const optionsHtml = optionLetters.map((letter) => {
+        const optionText = q.options[letter];
+        const isSelected = selectedOption === letter;
+        const isCorrectOption = q.answer === letter;
+
+        let cardClass = "option-card w-full text-left p-4 rounded-xl border-2 flex items-start gap-3.5 cursor-pointer ";
+        let badgeClass = "w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold uppercase shrink-0 mt-0.5 ";
+
+        if (showFeedback) {
+          if (isCorrectOption) {
+            cardClass += "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/40 text-slate-900 dark:text-white ";
+            badgeClass += "bg-emerald-600 text-white ";
+          } else if (isSelected && !isCorrectOption) {
+            cardClass += "border-rose-500 bg-rose-50/90 dark:bg-rose-950/40 text-slate-900 dark:text-white ";
+            badgeClass += "bg-rose-600 text-white ";
+          } else {
+            cardClass += "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 text-slate-600 dark:text-slate-400 ";
+            badgeClass += "bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 ";
+          }
+        } else if (state.showAnswersKey && isCorrectOption) {
+          cardClass += "border-amber-500 bg-amber-50/70 dark:bg-amber-950/30 text-slate-900 dark:text-white ";
+          badgeClass += "bg-amber-500 text-white ";
+        } else if (isSelected) {
+          cardClass += "border-teal-600 bg-teal-50/80 dark:bg-teal-950/40 text-slate-900 dark:text-white shadow-xs ";
+          badgeClass += "bg-teal-600 text-white ";
+        } else {
+          cardClass += "border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-600 bg-slate-50/50 dark:bg-slate-800/40 text-slate-800 dark:text-slate-200 ";
+          badgeClass += "bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 ";
+        }
+
+        let statusTag = "";
+        if (showFeedback && isCorrectOption) {
+          statusTag = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-600 text-white shrink-0">Correcta</span>`;
+        } else if (showFeedback && isSelected && !isCorrectOption) {
+          statusTag = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white shrink-0">Tu elección</span>`;
+        } else if (state.showAnswersKey && isCorrectOption) {
+          statusTag = `<span class="ml-auto text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white shrink-0">Clave</span>`;
+        }
+
+        return `
+          <button type="button" data-option="${letter}" class="${cardClass}">
+            <span class="${badgeClass}">${letter})</span>
+            <span class="text-sm sm:text-base leading-relaxed flex-1">${escapeHtml(optionText)}</span>
+            ${statusTag}
+          </button>
+        `;
+      }).join("");
+
+      let feedbackBlock = "";
+      if (showKeyBanner) {
+        const userCorrect = selectedOption === q.answer;
+        const headerText = !selectedOption
+          ? `Sin responder · Respuesta correcta: <strong>${q.answer.toUpperCase()})</strong>`
+          : userCorrect
+            ? `¡Respuesta correcta! (${q.answer.toUpperCase()})`
+            : `Respuesta incorrecta. Elegiste <strong>${selectedOption.toUpperCase()}</strong>; la correcta es <strong>${q.answer.toUpperCase()}</strong>.`;
+
+        const boxStyle = !selectedOption
+          ? "border-amber-300 bg-amber-50 text-amber-950 dark:bg-amber-950/30 dark:border-amber-800 dark:text-amber-100"
+          : userCorrect
+            ? "border-emerald-300 bg-emerald-50 text-emerald-950 dark:bg-emerald-950/30 dark:border-emerald-800 dark:text-emerald-100"
+            : "border-rose-300 bg-rose-50 text-rose-950 dark:bg-rose-950/30 dark:border-rose-800 dark:text-rose-100";
+
+        feedbackBlock = `
+          <div class="mt-5 p-4 rounded-xl border ${boxStyle}">
+            <p class="text-sm font-bold">${headerText}</p>
+            <p class="text-xs sm:text-sm mt-1.5 leading-relaxed opacity-95">${escapeHtml(q.rationale)}</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-slate-100 dark:border-slate-800">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 dark:bg-teal-900/50 dark:text-teal-200 border border-teal-200/70 dark:border-teal-800">
+            ${escapeHtml(TOPICS[q.topic])}
+          </span>
+          <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+            Reactivo #${escapeHtml(q.numLabel)} del tema · Vista ${state.currentIndex + 1}/${activeList.length}
+          </span>
+        </div>
+
+        <h2 class="mt-4 text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+          ${escapeHtml(q.numLabel)}- ${escapeHtml(q.text)}
+        </h2>
+
+        <div class="mt-4 space-y-2.5" id="optionsList">
+          ${optionsHtml}
+        </div>
+
+        ${feedbackBlock}
+      `;
+
+      // Vincular eventos de selección de opción
+      container.querySelectorAll("[data-option]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.getAttribute("data-option");
+          state.answers[q.id] = chosen;
+          renderAll();
+        });
+      });
+
+      // Actualizar botones Anterior / Siguiente
+      const prevBtn = document.getElementById("prevQuestionBtn");
+      const nextBtn = document.getElementById("nextQuestionBtn");
+      prevBtn.disabled = state.currentIndex === 0;
+      nextBtn.disabled = state.currentIndex >= activeList.length - 1;
+      document.getElementById("navPositionLabel").textContent = `Pregunta ${state.currentIndex + 1} de ${activeList.length}`;
+    }
+
+    function renderResultsSection() {
+      const resultsSection = document.getElementById("resultsSection");
+      if (!state.evaluated) {
+        resultsSection.classList.add("hidden");
+        return;
+      }
+
+      resultsSection.classList.remove("hidden");
+      const scopeList = state.selectedTopic === "ALL"
+        ? QUESTIONS
+        : QUESTIONS.filter((q) => q.topic === state.selectedTopic);
+
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+
+      scopeList.forEach((q) => {
+        const ans = state.answers[q.id];
+        if (!ans) {
+          unanswered += 1;
+        } else if (ans === q.answer) {
+          correct += 1;
+        } else {
+          wrong += 1;
+        }
+      });
+
+      const total = scopeList.length;
+      const pct = total > 0 ? ((correct / total) * 100).toFixed(1) : "0.0";
+
+      document.getElementById("scoreHeading").textContent = `Calificación: ${correct} / ${total} (${pct}%)`;
+      document.getElementById("scoreSummaryDetail").textContent =
+        `Aciertos: ${correct} · Errores: ${wrong} · Sin responder: ${unanswered} · Tiempo: ${formatTime(state.elapsedSeconds)}`;
+
+      // Desglose por tema
+      const breakdownGrid = document.getElementById("topicBreakdownGrid");
+      breakdownGrid.innerHTML = "";
+
+      const topicKeys = state.selectedTopic === "ALL" ? Object.keys(TOPICS) : [state.selectedTopic];
+      topicKeys.forEach((tKey) => {
+        const tQuestions = QUESTIONS.filter((q) => q.topic === tKey);
+        const tCorrect = tQuestions.filter((q) => state.answers[q.id] === q.answer).length;
+        const tPct = tQuestions.length > 0 ? Math.round((tCorrect / tQuestions.length) * 100) : 0;
+
+        const card = document.createElement("div");
+        card.className = "p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-800 dark:text-slate-100 line-clamp-1">${escapeHtml(TOPICS[tKey])}</span>
+            <span class="text-xs font-extrabold text-teal-700 dark:text-teal-300 shrink-0">${tCorrect}/${tQuestions.length} (${tPct}%)</span>
+          </div>
+          <div class="mt-2 w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: ${tPct}%"></div>
+          </div>
+        `;
+        breakdownGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      updateProgress();
+      renderQuestionMap();
+      renderCurrentQuestion();
+      renderResultsSection();
+    }
+
+    // =========================================================================
+    // EVENTOS DE CONTROLES Y TECLADO
+    // =========================================================================
+    document.getElementById("topicSelect").addEventListener("change", (e) => {
+      state.selectedTopic = e.target.value;
+      state.currentIndex = 0;
+      state.reviewFilter = "all";
+      renderAll();
+    });
+
+    function setMode(newMode) {
+      state.mode = newMode;
+      const examBtn = document.getElementById("modeExamBtn");
+      const studyBtn = document.getElementById("modeStudyBtn");
+      const helper = document.getElementById("modeHelperText");
+
+      if (newMode === "exam") {
+        examBtn.className = "mode-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition cursor-pointer";
+        studyBtn.className = "mode-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition cursor-pointer";
+        helper.innerHTML = "<strong>Modo Examen:</strong> Responde las preguntas y pulsa <em>Evaluar examen</em> al finalizar para calcular calificación, desglose por tema y revisión detallada.";
+      } else {
+        studyBtn.className = "mode-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-teal-600 text-white shadow-sm transition cursor-pointer";
+        examBtn.className = "mode-btn py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-slate-700/60 transition cursor-pointer";
+        helper.innerHTML = "<strong>Modo Estudio:</strong> Recibe retroalimentación embriológica inmediata al seleccionar cada opción.";
+      }
+      renderAll();
+    }
+
+    document.getElementById("modeExamBtn").addEventListener("click", () => setMode("exam"));
+    document.getElementById("modeStudyBtn").addEventListener("click", () => setMode("study"));
+
+    document.getElementById("evaluateBtn").addEventListener("click", () => {
+      state.evaluated = true;
+      state.reviewFilter = "all";
+      renderAll();
+      document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("toggleAnswersBtn").addEventListener("click", (e) => {
+      state.showAnswersKey = !state.showAnswersKey;
+      e.target.textContent = `Mostrar claves: ${state.showAnswersKey ? "ON" : "OFF"}`;
+      renderAll();
+    });
+
+    document.getElementById("toggleTimerBtn").addEventListener("click", () => {
+      state.timerRunning = !state.timerRunning;
+      updateTimerUI();
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      state.elapsedSeconds = 0;
+      updateTimerUI();
+    });
+
+    document.getElementById("prevQuestionBtn").addEventListener("click", () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        renderAll();
+      }
+    });
+
+    document.getElementById("nextQuestionBtn").addEventListener("click", () => {
+      const activeList = getFilteredQuestions();
+      if (state.currentIndex < activeList.length - 1) {
+        state.currentIndex += 1;
+        renderAll();
+      }
+    });
+
+    document.getElementById("filterWrongBtn").addEventListener("click", () => {
+      state.reviewFilter = "wrong";
+      state.currentIndex = 0;
+      renderAll();
+    });
+
+    document.getElementById("filterAllReviewBtn").addEventListener("click", () => {
+      state.reviewFilter = "all";
+      state.currentIndex = 0;
+      renderAll();
+    });
+
+    // Modal de reinicio
+    const confirmModal = document.getElementById("confirmModal");
+    document.getElementById("restartExamBtn").addEventListener("click", () => {
+      confirmModal.classList.remove("hidden");
+      confirmModal.classList.add("flex");
+    });
+
+    document.getElementById("cancelRestartBtn").addEventListener("click", () => {
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+    });
+
+    document.getElementById("confirmRestartBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      state.evaluated = false;
+      state.reviewFilter = "all";
+      state.elapsedSeconds = 0;
+      state.timerRunning = true;
+      updateTimerUI();
+      confirmModal.classList.add("hidden");
+      confirmModal.classList.remove("flex");
+      renderAll();
+    });
+
+    // Atajos de teclado izquierda / derecha
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowLeft") {
+        document.getElementById("prevQuestionBtn").click();
+      } else if (e.key === "ArrowRight") {
+        document.getElementById("nextQuestionBtn").click();
+      }
+    });
+
+    // Inicialización
+    updateTimerUI();
+    renderAll();
+  </script>
+</body>
+</html>
