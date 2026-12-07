@@ -1,0 +1,3126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banco de Preguntas USEP — Salud Pública (1°, 2° y 3° Parcial)</title>
+  <style>
+    :root {
+      --navy-950: #0a1628;
+      --navy-900: #0f213c;
+      --navy-800: #17325a;
+      --navy-700: #1e4276;
+      --navy-600: #285696;
+      --navy-100: #e7eef8;
+      --navy-50:  #f2f6fc;
+
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-100: #d1fae5;
+      --emerald-50:  #ecfdf5;
+
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50:  #fff1f2;
+
+      --amber-700: #b45309;
+      --amber-100: #fef3c7;
+      --amber-50:  #fffbeb;
+
+      --bg-smoke: #f5f7fa;
+      --surface:  #ffffff;
+      --border:   #dce3ec;
+      --text-main:#132238;
+      --text-muted:#52637a;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 33, 60, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 33, 60, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-smoke);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Encabezado académico */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--emerald-500);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-md);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #cbd8ea;
+      margin-top: 2px;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--emerald-600);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 4px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #dce7f5;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--navy-900);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Contenedor principal */
+    .container {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Tarjetas de estadísticas */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 6px;
+      gap: 8px;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .stat-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--navy-50);
+      color: var(--navy-700);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e6ecf4;
+      border-radius: 999px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .fill-emerald { background: var(--emerald-500); }
+    .fill-navy { background: var(--navy-600); }
+
+    .mini-counts {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    /* Panel de filtros y controles */
+    .control-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .parcial-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .parcial-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-smoke);
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .parcial-tab:hover {
+      border-color: var(--navy-600);
+      background: var(--navy-50);
+    }
+
+    .parcial-tab.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      border-color: var(--navy-900);
+    }
+
+    .parcial-tab .count-pill {
+      font-size: 0.72rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .parcial-tab.active .count-pill {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .filters-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      .filters-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    select, input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    select:focus, input[type="search"]:focus {
+      border-color: var(--navy-600);
+      box-shadow: 0 0 0 3px rgba(40, 86, 150, 0.14);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #edf1f6;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--navy-50);
+      border-color: #bcc9da;
+    }
+
+    .btn.active-toggle {
+      background: var(--navy-100);
+      border-color: var(--navy-600);
+      color: var(--navy-900);
+    }
+
+    .btn-primary {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-700);
+      border-color: var(--emerald-700);
+    }
+
+    .btn-navy {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-900);
+    }
+
+    .btn-danger {
+      color: var(--rose-700);
+      border-color: #f6ccd2;
+      background: var(--rose-50);
+    }
+
+    .btn-danger:hover {
+      background: var(--rose-100);
+    }
+
+    /* Configuración de Simulacro (Modo Examen) */
+    .exam-setup-bar {
+      background: var(--navy-50);
+      border: 1px solid #cddbee;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .exam-setup-bar.hidden {
+      display: none;
+    }
+
+    .exam-limit-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exam-limit-controls select {
+      width: auto;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+
+    /* Navegador rápido de preguntas en Modo Examen */
+    .exam-navigator {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .exam-navigator.hidden {
+      display: none;
+    }
+
+    .nav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 112px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-dot {
+      width: 30px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-smoke);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+
+    .nav-dot:hover {
+      border-color: var(--navy-600);
+    }
+
+    .nav-dot.answered {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    .nav-dot.graded-ok {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border-color: var(--emerald-600);
+    }
+
+    .nav-dot.graded-bad {
+      background: var(--rose-600);
+      color: #ffffff;
+      border-color: var(--rose-600);
+    }
+
+    /* Banner de calificación de Examen */
+    .result-banner {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-700) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border-left: 6px solid var(--emerald-500);
+    }
+
+    .result-banner.hidden {
+      display: none;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .result-score-big {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .result-sub {
+      font-size: 0.9rem;
+      color: #d6e3f5;
+      margin-top: 4px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .breakdown-item {
+      background: rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    /* Tarjeta de pregunta */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      scroll-margin-top: 86px;
+    }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag-num {
+      background: var(--navy-900);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .tag-parcial {
+      background: var(--navy-100);
+      color: var(--navy-800);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .tag-tema {
+      background: #eef2f7;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 7px;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-ok { background: var(--emerald-100); color: var(--emerald-700); }
+    .status-bad { background: var(--rose-100); color: var(--rose-700); }
+    .status-pending { background: var(--amber-100); color: var(--amber-700); }
+    .status-selected { background: var(--navy-100); color: var(--navy-800); }
+
+    .q-context {
+      background: var(--amber-50);
+      border-left: 3.5px solid var(--amber-700);
+      color: #5c3208;
+      font-size: 0.84rem;
+      padding: 10px 13px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .q-text {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      line-height: 1.48;
+      white-space: pre-line;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      transition: all 0.14s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--navy-600);
+      background: var(--navy-50);
+      transform: translateY(-1px);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-smoke);
+      border: 1px solid var(--border);
+      color: var(--navy-900);
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-body {
+      flex: 1;
+      line-height: 1.45;
+    }
+
+    .opt-mark {
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-left: auto;
+      padding-left: 6px;
+    }
+
+    /* Estados visuales de opción */
+    .opt-btn.is-selected {
+      border-color: var(--navy-700);
+      background: var(--navy-50);
+    }
+    .opt-btn.is-selected .opt-letter {
+      background: var(--navy-800);
+      color: #ffffff;
+      border-color: var(--navy-800);
+    }
+
+    .opt-btn.is-correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+    .opt-btn.is-correct .opt-letter {
+      background: var(--emerald-600);
+      color: #ffffff;
+      border-color: var(--emerald-600);
+    }
+    .opt-btn.is-correct .opt-mark {
+      color: var(--emerald-700);
+    }
+
+    .opt-btn.is-wrong {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+    }
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--rose-600);
+      color: #ffffff;
+      border-color: var(--rose-600);
+    }
+    .opt-btn.is-wrong .opt-mark {
+      color: var(--rose-700);
+    }
+
+    .opt-btn.is-dimmed {
+      opacity: 0.68;
+    }
+
+    /* Caja de explicación */
+    .explanation-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: #f3f7fc;
+      border-left: 4px solid var(--navy-700);
+      font-size: 0.89rem;
+      color: #1e324d;
+    }
+
+    .explanation-title {
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Barra de paginación */
+    .pagination-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pagination-info {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Modal de confirmación */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 430px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .modal-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado superior -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🏥</div>
+        <div>
+          <div class="brand-title">
+            Banco de Preguntas USEP — Salud Pública
+            <span class="pill-tag">3 Parciales</span>
+          </div>
+          <div class="brand-sub" id="headerSubtitle">
+            Preparación integral · 1°, 2° y 3° Parcial
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-switcher" role="group" aria-label="Modo de práctica">
+        <button type="button" id="btnStudyMode" class="mode-btn active" onclick="switchMode('study')">
+          📖 Modo Estudio
+        </button>
+        <button type="button" id="btnExamMode" class="mode-btn" onclick="switchMode('exam')">
+          📝 Modo Examen / Simulacro
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Panel de métricas en tiempo real -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Calificación / Puntaje</div>
+        <div class="stat-row">
+          <span class="stat-value" id="statScore">0 / 0</span>
+          <span class="stat-badge" id="statGrade10">0.0 / 10</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-emerald" id="barAccuracy" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Avance en selección</div>
+        <div class="stat-row">
+          <span class="stat-value" id="statProgress">0 / 0</span>
+          <span class="stat-badge" id="statPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill fill-navy" id="barCompletion" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Aciertos y Errores</div>
+        <div class="mini-counts">
+          <span style="color: var(--emerald-700)"><span class="dot" style="background: var(--emerald-500)"></span><span id="statOk">0</span> aciertos</span>
+          <span style="color: var(--rose-700)"><span class="dot" style="background: var(--rose-600)"></span><span id="statBad">0</span> errores</span>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 8px;" id="statScopeText">
+          Mostrando todas las preguntas
+        </div>
+      </div>
+
+      <div class="stat-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div class="stat-label">Estado de sesión</div>
+          <div style="font-size: 0.96rem; font-weight: 800; color: var(--navy-900); margin-top: 4px;" id="statModeLabel">
+            Modo Estudio Activo
+          </div>
+          <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 2px;" id="statModeHint">
+            Retroalimentación inmediata y guardado automático.
+          </div>
+        </div>
+        <div id="quickGradeContainer" style="margin-top: 8px; display: none;">
+          <button type="button" class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="gradeExam()">
+            ✓ Calificar Examen
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel de filtros y herramientas -->
+    <section class="control-panel">
+      <!-- Pestañas por Parcial -->
+      <div class="parcial-tabs" id="parcialTabs"></div>
+
+      <!-- Select de Tema + Buscador -->
+      <div class="filters-row">
+        <div class="field-group">
+          <label class="field-label" for="temaSelect">Filtrar por Tema específico</label>
+          <select id="temaSelect" onchange="onTemaChange(this.value)"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="searchInput">Buscador rápido por palabra clave</label>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Ej. Lalonde, incidencia, ODS, Beveridge, Ottawa, rectoría, SF-36..."
+            oninput="onSearchChange(this.value)"
+          />
+        </div>
+      </div>
+
+      <!-- Barra de simulacro (solo visible en Modo Examen) -->
+      <div class="exam-setup-bar hidden" id="examSetupBar">
+        <div class="exam-limit-controls">
+          <strong style="font-size: 0.85rem; color: var(--navy-900);">Configuración del Simulacro:</strong>
+          <select id="examLimitSelect" onchange="onExamLimitChange(this.value)">
+            <option value="all">Todas las preguntas del filtro</option>
+            <option value="20">20 preguntas</option>
+            <option value="30" selected>30 preguntas (1 parcial completo)</option>
+            <option value="45">45 preguntas</option>
+            <option value="60">60 preguntas</option>
+          </select>
+          <button type="button" class="btn btn-navy" onclick="startNewSimulacro()">
+            🎲 Generar nuevo simulacro aleatorio
+          </button>
+        </div>
+        <div style="font-size: 0.8rem; color: var(--text-muted);">
+          Las respuestas se evalúan al pulsar <strong>Calificar Examen</strong>.
+        </div>
+      </div>
+
+      <!-- Botonera de utilidades -->
+      <div class="toolbar-actions">
+        <div class="btn-group">
+          <button type="button" id="btnShuffleQ" class="btn" onclick="toggleShuffleQuestions()">
+            🔀 Mezclar preguntas
+          </button>
+          <button type="button" id="btnShuffleOpt" class="btn" onclick="toggleShuffleOptions()">
+            🔡 Mezclar opciones
+          </button>
+          <button type="button" id="btnOnlyFailed" class="btn" style="display: none;" onclick="toggleOnlyFailed()">
+            🎯 Repasar solo falladas (<span id="failedCountBadge">0</span>)
+          </button>
+        </div>
+
+        <div class="btn-group">
+          <label for="pageSizeSelect" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Ver por página:</label>
+          <select id="pageSizeSelect" style="width: auto; padding: 6px 10px; font-size: 0.82rem;" onchange="onPageSizeChange(this.value)">
+            <option value="15">15</option>
+            <option value="30" selected>30</option>
+            <option value="45">45</option>
+            <option value="999">Todas</option>
+          </select>
+
+          <button type="button" class="btn btn-danger" onclick="openResetModal()">
+            ↺ Reiniciar progreso
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa de navegación rápida para Modo Examen -->
+    <section class="exam-navigator hidden" id="examNavigator">
+      <div class="nav-header">
+        <span>Mapa de preguntas del simulacro (clic para saltar)</span>
+        <span id="navSummary">0 respondidas</span>
+      </div>
+      <div class="nav-dots" id="navDots"></div>
+    </section>
+
+    <!-- Banner de resultados de Examen -->
+    <section class="result-banner hidden" id="resultBanner">
+      <div class="result-top">
+        <div>
+          <span style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(255,255,255,0.18); padding: 3px 10px; border-radius: 999px; font-weight: 700;">
+            Resultado del Examen — Salud Pública
+          </span>
+          <div class="result-score-big" id="resultScoreBig">Calificación: 0.0 / 10 (0%)</div>
+          <div class="result-sub" id="resultSubText"></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" id="btnBannerReviewFailed" class="btn btn-primary" onclick="activateFailedReview()">
+            🎯 Repasar solo las falladas
+          </button>
+          <button type="button" class="btn" onclick="openResetModal()">
+            ↺ Nuevo intento
+          </button>
+        </div>
+      </div>
+      <div class="breakdown-grid" id="resultBreakdown"></div>
+    </section>
+
+    <!-- Lista de preguntas -->
+    <section class="questions-list" id="questionsList"></section>
+
+    <!-- Paginación inferior + botón de calificar examen -->
+    <section class="pagination-bar" id="paginationBar">
+      <div class="pagination-info" id="paginationInfo">Mostrando 0 de 0 preguntas</div>
+      <div class="btn-group">
+        <button type="button" id="btnPrevPage" class="btn" onclick="changePage(-1)">← Anterior</button>
+        <button type="button" id="btnNextPage" class="btn" onclick="changePage(1)">Siguiente →</button>
+        <button type="button" id="btnBottomGrade" class="btn btn-primary" style="display: none;" onclick="gradeExam()">
+          ✓ Calificar Examen
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Banco de Preguntas USEP · Licenciatura en Medicina · Materia: Salud Pública (1°, 2° y 3° Examen Parcial · 90 reactivos)
+  </footer>
+
+  <!-- Modal de confirmación para reiniciar -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <div class="modal-title">¿Reiniciar todo el progreso?</div>
+      <div class="modal-desc">
+        Se borrarán tus respuestas guardadas, los aciertos/errores acumulados y el estado del simulacro actual.
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn" onclick="closeResetModal()">Cancelar</button>
+        <button type="button" class="btn btn-danger" onclick="confirmReset()">Sí, reiniciar todo</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // ================= PRIMER PARCIAL (1 - 30) =================
+      {
+        id: 1,
+        parcial: "Primer Parcial",
+        tema: "1. Fundamentos y Concepto de Salud Pública",
+        pregunta: "1. La ruta para transformar un problema de salud en una acción basada en evidencia:",
+        opciones: [
+          "A) identificar, medir, analizar, priorizar, intervenir, evaluar, mejorar",
+          "B) analizar, identificar, medir, priorizar, intervenir, evaluar, mejorar",
+          "C) analizar, identificar, priorizar, medir, intervenir, evaluar, mejorar",
+          "D) identificar, analizar, medir, priorizar, intervenir, evaluar, mejorar"
+        ],
+        correcta: 0,
+        explicacion: "El ciclo lógico de la gestión sanitaria basada en evidencia inicia identificando el problema, midiéndolo cuantitativamente, analizándolo, priorizando, interviniendo, evaluando resultados y mejorando."
+      },
+      {
+        id: 2,
+        parcial: "Primer Parcial",
+        tema: "1. Fundamentos y Concepto de Salud Pública",
+        pregunta: "2. ¿Cuál de las siguientes opciones describe mejor el propósito fundamental de la Salud Pública?",
+        opciones: [
+          "A) Diagnosticar y tratar enfermedades exclusivamente a nivel individual.",
+          "B) Proteger y mejorar la salud de las poblaciones mediante acciones organizadas de la sociedad.",
+          "C) Desarrollar medicamentos para enfermedades infecciosas.",
+          "D) Sustituir la atención médica individual por programas comunitarios."
+        ],
+        correcta: 1,
+        explicacion: "De acuerdo con la definición clásica de Winslow y la OPS, la Salud Pública busca proteger, promover y restaurar la salud a nivel poblacional mediante esfuerzos organizados de la sociedad."
+      },
+      {
+        id: 3,
+        parcial: "Primer Parcial",
+        tema: "1. Fundamentos y Concepto de Salud Pública",
+        pregunta: "3. Una característica que distingue principalmente a la Salud Pública de la medicina clínica es que la Salud Pública:",
+        opciones: [
+          "A) Se enfoca exclusivamente en enfermedades transmisibles.",
+          "B) Atiende únicamente a personas que presentan síntomas.",
+          "C) Tiene como unidad de atención principal a la población.",
+          "D) Utiliza exclusivamente procedimientos preventivos."
+        ],
+        correcta: 2,
+        explicacion: "Mientras la medicina clínica centra su intervención en el paciente individual, la Salud Pública tiene como sujeto y unidad de análisis e intervención a la colectividad o población."
+      },
+      {
+        id: 4,
+        parcial: "Primer Parcial",
+        tema: "1. Fundamentos y Concepto de Salud Pública",
+        pregunta: "4. Una comunidad presenta un incremento de casos de obesidad infantil. El municipio implementa un programa que incluye regulación de alimentos en escuelas, actividad física y educación nutricional. ¿Qué característica de la Salud Pública se refleja principalmente?",
+        opciones: [
+          "A) Atención exclusivamente curativa.",
+          "B) Abordaje de los problemas de salud desde múltiples factores.",
+          "C) Atención individual especializada.",
+          "D) Tratamiento farmacológico de la enfermedad."
+        ],
+        correcta: 1,
+        explicacion: "Los problemas complejos como la obesidad infantil requieren intervenciones multifactoriales e intersectoriales que modifiquen simultáneamente el entorno escolar, los hábitos y la educación."
+      },
+      {
+        id: 5,
+        parcial: "Primer Parcial",
+        tema: "2. Promoción de la Salud y Prevención",
+        pregunta: "5. ¿Cuál de las siguientes acciones corresponde principalmente a la promoción de la salud?",
+        opciones: [
+          "A) Prescribir antibióticos a un paciente con neumonía.",
+          "B) Realizar una cirugía para retirar un tumor.",
+          "C) Crear espacios comunitarios que favorezcan la actividad física y una alimentación saludable.",
+          "D) Hospitalizar a una persona con insuficiencia respiratoria."
+        ],
+        correcta: 2,
+        explicacion: "La promoción de la salud actúa sobre los determinantes y entornos saludables para incrementar el bienestar poblacional, a diferencia de las acciones asistenciales o curativas."
+      },
+      {
+        id: 6,
+        parcial: "Primer Parcial",
+        tema: "2. Promoción de la Salud y Prevención",
+        pregunta: "6. Una campaña de vacunación dirigida a una población infantil tiene como finalidad principal:",
+        opciones: [
+          "A) Recuperar la salud después de una enfermedad.",
+          "B) Evitar la aparición de determinadas enfermedades.",
+          "C) Diagnosticar enfermedades crónicas.",
+          "D) Disminuir exclusivamente los costos hospitalarios."
+        ],
+        correcta: 1,
+        explicacion: "La inmunización es una medida de protección específica orientada a reducir la susceptibilidad del huésped e impedir el desarrollo de enfermedades inmunoprevenibles."
+      },
+      {
+        id: 7,
+        parcial: "Primer Parcial",
+        tema: "2. Promoción de la Salud y Prevención",
+        pregunta: "7. ¿Cuál de las siguientes situaciones representa mejor una intervención de prevención primaria?",
+        opciones: [
+          "A) Rehabilitación física después de un accidente cerebrovascular.",
+          "B) Tratamiento de una infección urinaria diagnosticada.",
+          "C) Vacunación de niños contra una enfermedad prevenible.",
+          "D) Detección de cáncer cervicouterino mediante una prueba de tamizaje."
+        ],
+        correcta: 2,
+        explicacion: "La prevención primaria actúa en el periodo prepatogénico antes de que ocurra la enfermedad (ej. vacunación); el tamizaje es prevención secundaria y la rehabilitación es terciaria."
+      },
+      {
+        id: 8,
+        parcial: "Primer Parcial",
+        tema: "3. Enfoque Integral y Determinantes del Proceso Salud-Enfermedad",
+        pregunta: "8. Desde una perspectiva integral, la salud del ser humano debe comprenderse como resultado de:",
+        opciones: [
+          "A) Únicamente sus características genéticas.",
+          "B) La interacción entre factores biológicos, psicológicos, sociales, ambientales y culturales.",
+          "C) Exclusivamente sus hábitos personales.",
+          "D) Principalmente la ausencia de enfermedades."
+        ],
+        correcta: 1,
+        explicacion: "El paradigma integral concibe el proceso salud-enfermedad como un fenómeno complejo determinado por la interacción dinámica de dimensiones biológicas, psicológicas, sociales, culturales y ambientales."
+      },
+      {
+        id: 9,
+        parcial: "Primer Parcial",
+        tema: "3. Enfoque Integral y Determinantes del Proceso Salud-Enfermedad",
+        pregunta: "9. ¿Cuál de los siguientes ejemplos representa una interacción entre la dimensión biológica y social del ser humano?",
+        opciones: [
+          "A) La presencia de una enfermedad determinada sin influencia del ambiente.",
+          "B) Una persona desarrolla hipertensión y sus hábitos alimentarios y condiciones laborales influyen en su control.",
+          "C) La estructura molecular del ADN observada en un laboratorio.",
+          "D) La interacción de agente, huésped ambiente."
+        ],
+        correcta: 1,
+        explicacion: "La hipertensión arterial posee una base fisiopatológica biológica cuyo curso y control están modulados por determinantes sociales y conductuales como la dieta y el entorno laboral."
+      },
+      {
+        id: 10,
+        parcial: "Primer Parcial",
+        tema: "3. Enfoque Integral y Determinantes del Proceso Salud-Enfermedad",
+        pregunta: "10. Una comunidad presenta una elevada frecuencia de enfermedades gastrointestinales asociadas con el consumo de agua contaminada. ¿Qué dimensión social y ambiental está influyendo directamente sobre la salud?",
+        opciones: [
+          "A) Disponibilidad de servicios de entretenimiento.",
+          "B) Condiciones sanitarias y ambientales.",
+          "C) Características genéticas de la población.",
+          "D) Únicamente la edad de los habitantes."
+        ],
+        correcta: 1,
+        explicacion: "El acceso al agua potable y el saneamiento básico son condiciones sanitarias y ambientales fundamentales que determinan la transmisión hídrica de patógenos."
+      },
+      {
+        id: 11,
+        parcial: "Primer Parcial",
+        tema: "3. Enfoque Integral y Determinantes del Proceso Salud-Enfermedad",
+        pregunta: "11. ¿Por qué las condiciones de vida son importantes para comprender el proceso salud-enfermedad?",
+        opciones: [
+          "A) Porque todas las personas tienen exactamente las mismas condiciones de vida.",
+          "B) Porque pueden generar diferentes niveles de exposición a riesgos y diferentes oportunidades para proteger la salud.",
+          "C) Porque sustituyen completamente a los factores biológicos.",
+          "D) Porque determinan de manera inevitable que una persona enferme."
+        ],
+        correcta: 1,
+        explicacion: "Las condiciones materiales y sociales de existencia modulan tanto la vulnerabilidad y exposición a factores nocivos como el acceso a recursos protectores y servicios sanitarios."
+      },
+      {
+        id: 12,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "12. Modelo que explica que la enfermedad se atribuye a fuerzas o espíritus; puede interpretarse como castigo divino o purificación.",
+        opciones: [
+          "A) Modelo mágico-religioso",
+          "B) Modelo Multicausal",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Sociocultural"
+        ],
+        correcta: 0,
+        explicacion: "En el modelo mágico-religioso, el proceso salud-enfermedad resulta de fuerzas sobrenaturales, espíritus o designios divinos como castigo o prueba espiritual."
+      },
+      {
+        id: 13,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "13. Modelo en el cual, la salud-enfermedad se relaciona con condiciones ambientales insalubres y no contempla suficientemente los factores sociales que producen condiciones de vida insalubres.",
+        opciones: [
+          "A) Modelo Ambiental",
+          "B) Modelo Multicausal",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Sanitarista"
+        ],
+        correcta: 3,
+        explicacion: "Según la clasificación clásica de Arredondo (1992), el Modelo Sanitarista atribuye la enfermedad a condiciones ambientales insalubres (agua, aire, excretas), pero omite las causas sociales que generan dicha insalubridad."
+      },
+      {
+        id: 14,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "14. Modelo que permite identificar varios factores sobre los cuales se puede actuar preventivamente. Mantiene énfasis en lo biológico e individual; lo social aparece incluido en el entorno.",
+        opciones: [
+          "A) Modelo Ambiental",
+          "B) Modelo Multicausal",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Sanitarista"
+        ],
+        correcta: 1,
+        explicacion: "El Modelo Multicausal (tríada ecológica agente-huésped-ambiente de Leavell y Clark) permite actuar preventivamente sobre múltiples factores, aunque conserva un énfasis biológico e individual y subordina lo social al ambiente."
+      },
+      {
+        id: 15,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "15. Modelo en el que su elemento central es identificar factores de riesgo. Incorpora la multicausalidad al estudio colectivo y utiliza la red de causalidad.",
+        opciones: [
+          "A) Modelo Económico",
+          "B) Modelo Sanitarista",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Canadiense"
+        ],
+        correcta: 2,
+        explicacion: "El Modelo Epidemiológico (MacMahon y Pugh) extiende el enfoque multicausal al ámbito poblacional mediante la red de causalidad y la identificación estadística de factores de riesgo."
+      },
+      {
+        id: 16,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "16. Modelo que incorpora la teoría del capital humano y considera la salud como bien de inversión y consumo. Variables: ingreso, patrones de consumo, estilos de vida, nivel educativo y riesgos ocupacionales.",
+        opciones: [
+          "A) Modelo Económico",
+          "B) Modelo Biopsicosocial",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Canadiense"
+        ],
+        correcta: 0,
+        explicacion: "El Modelo Económico (Grossman, Mills, Gilson) analiza la salud como bien de inversión y consumo dentro de la teoría del capital humano, evaluando ingreso, educación, consumo y riesgos laborales."
+      },
+      {
+        id: 17,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "17. Modelo en el que los determinantes operan jerárquicamente en diferentes niveles. Busca un enfoque integral. Limitación: no pondera claramente el valor específico de cada determinante.",
+        opciones: [
+          "A) Modelo Económico",
+          "B) Modelo Interdisciplinario",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Canadiense"
+        ],
+        correcta: 1,
+        explicacion: "El Modelo Interdisciplinario (Julio Frenk et al.) organiza los determinantes en niveles jerárquicos (básicos, estructurales y próximos), teniendo como limitación la falta de ponderación cuantitativa específica de cada determinante."
+      },
+      {
+        id: 18,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "18. Modelo del proceso salud enfermedad en el que se plantean cuatro determinantes: estilo de vida, ambiente, factores biológicos, servicios de salud.",
+        opciones: [
+          "A) Modelo Económico",
+          "B) Modelo Biopsicosocial",
+          "C) Modelo Epidemiológico",
+          "D) Modelo Canadiense"
+        ],
+        correcta: 3,
+        explicacion: "El Modelo Canadiense o de Campos de la Salud (Informe Lalonde, 1974) divide los determinantes en cuatro grandes campos: biología humana, medio ambiente, estilos de vida y organización de los servicios de salud."
+      },
+      {
+        id: 19,
+        parcial: "Primer Parcial",
+        tema: "4. Modelos Teóricos del Proceso Salud-Enfermedad",
+        pregunta: "19. Concepción de Canguilhem donde se menciona que la salud depende del equilibrio entre organismo y ambiente.",
+        opciones: [
+          "A) Dinámica",
+          "B) Ontológica",
+          "C) Social",
+          "D) Reflexiva"
+        ],
+        correcta: 0,
+        explicacion: "En 'Lo normal y lo patológico', Georges Canguilhem contrapone la concepción ontológica (enfermedad como entidad externa) a la concepción dinámica o funcional (equilibrio y capacidad normativa del organismo frente a su medio)."
+      },
+      {
+        id: 20,
+        parcial: "Primer Parcial",
+        tema: "3. Enfoque Integral y Determinantes del Proceso Salud-Enfermedad",
+        pregunta: "20. En una comunidad rural se observa un aumento de enfermedades respiratorias en niños. Al analizar la situación se identifica que varias viviendas utilizan leña para cocinar, existe poca ventilación y las familias tienen dificultades para acceder a servicios de salud. ¿Cuál interpretación explica mejor el problema desde la Salud Pública?",
+        opciones: [
+          "A) Las enfermedades respiratorias se deben principalmente a características genéticas de los niños.",
+          "B) El problema puede comprenderse como resultado de la interacción entre factores ambientales, sociales y biológicos.",
+          "C) La principal solución consiste en proporcionar antibióticos a todos los niños.",
+          "D) La presencia de síntomas respiratorios demuestra que el problema es exclusivamente clínico."
+        ],
+        correcta: 1,
+        explicacion: "La exposición intradomiciliaria a humo de biomasa (ambiental), las condiciones de vivienda y barreras de acceso (sociales) y la vulnerabilidad infantil (biológica) interactúan en la génesis del problema."
+      },
+      {
+        id: 21,
+        parcial: "Primer Parcial",
+        tema: "2. Promoción de la Salud y Prevención",
+        pregunta: "21. Un municipio detecta un aumento de obesidad en adolescentes. Como respuesta, decide entregar folletos sobre alimentación saludable, pero no modifica la disponibilidad de alimentos ultraprocesados en las escuelas ni las condiciones para realizar actividad física. ¿Cuál es la principal limitación de esta estrategia?",
+        opciones: [
+          "A) La educación para la salud nunca debe utilizarse en Salud Pública.",
+          "B) La estrategia considera únicamente un componente del problema y deja sin abordar otros determinantes del entorno.",
+          "C) La obesidad solamente puede abordarse mediante tratamiento farmacológico.",
+          "D) Las acciones de promoción de la salud no pueden aplicarse a adolescentes."
+        ],
+        correcta: 1,
+        explicacion: "Informar individualmente sin transformar los entornos obesogénicos (oferta alimentaria y espacios físicos) resulta insuficiente para modificar conductas poblacionales."
+      },
+      {
+        id: 22,
+        parcial: "Primer Parcial",
+        tema: "5. Medición del Estado de Salud e Indicadores",
+        pregunta: "22. Dos comunidades presentan una frecuencia similar de diabetes. Sin embargo, en una de ellas existen centros de salud cercanos, disponibilidad de alimentos saludables y espacios seguros para realizar actividad física, mientras que en la otra estos recursos son limitados. ¿Qué conclusión es más adecuada?",
+        opciones: [
+          "A) Ambas comunidades tienen necesariamente las mismas condiciones de salud porque presentan una frecuencia similar de diabetes.",
+          "B) La comparación de un solo indicador permite explicar completamente las condiciones de salud.",
+          "C) Es necesario considerar diferentes dimensiones y determinantes para comprender las diferencias en salud entre ambas comunidades.",
+          "D) Los factores sociales solamente son importantes cuando existen enfermedades infecciosas."
+        ],
+        correcta: 2,
+        explicacion: "Una misma prevalencia puede ocultar grandes disparidades en control metabólico, complicaciones y calidad de vida determinadas por los recursos comunitarios y sanitarios."
+      },
+      {
+        id: 23,
+        parcial: "Primer Parcial",
+        tema: "1. Fundamentos y Concepto de Salud Pública",
+        pregunta: "23. La definición de salud propuesta por la Organización Mundial de la Salud en 1946, considera la salud como:",
+        opciones: [
+          "A) La ausencia total de enfermedad.",
+          "B) La capacidad de trabajar y producir.",
+          "C) Un estado de completo bienestar físico, mental y social, y no solamente la ausencia de afecciones o enfermedades.",
+          "D) La capacidad de adaptarse exclusivamente al ambiente."
+        ],
+        correcta: 2,
+        explicacion: "La Constitución de la OMS (1946) define la salud de manera integral y positiva como un estado de completo bienestar físico, mental y social, y no solamente la ausencia de afecciones o enfermedades."
+      },
+      {
+        id: 24,
+        parcial: "Primer Parcial",
+        tema: "5. Medición del Estado de Salud e Indicadores",
+        pregunta: "24. ¿Cuál es la principal utilidad de medir el estado de salud de una población?",
+        opciones: [
+          "A) Sustituir la valoración clínica individual.",
+          "B) Identificar problemas de salud, comparar poblaciones y orientar la toma de decisiones.",
+          "C) Determinar únicamente qué medicamentos deben utilizarse.",
+          "D) Eliminar la necesidad de realizar investigaciones epidemiológicas."
+        ],
+        correcta: 1,
+        explicacion: "La medición epidemiológica permite diagnosticar la situación sanitaria, establecer prioridades, comparar territorios o periodos y evaluar el impacto de políticas."
+      },
+      {
+        id: 25,
+        parcial: "Primer Parcial",
+        tema: "5. Medición del Estado de Salud e Indicadores",
+        pregunta: "25. Un centro de salud desea evaluar las condiciones de salud de una comunidad. El equipo propone utilizar únicamente el número de consultas médicas realizadas durante el año. ¿Cuál sería la principal dificultad de utilizar este único dato?",
+        opciones: [
+          "A) Las consultas médicas no pueden registrarse de manera cuantitativa.",
+          "B) Un solo indicador puede no reflejar otras dimensiones de la salud ni las necesidades de la población que no utiliza los servicios.",
+          "C) Los indicadores cuantitativos no son útiles para la Salud Pública.",
+          "D) Los servicios de salud no generan información relevante para la población."
+        ],
+        correcta: 1,
+        explicacion: "El registro de consultas mide demanda atendida (utilización de servicios), pero deja invisible la morbilidad no atendida y las barreras de acceso."
+      },
+      {
+        id: 26,
+        parcial: "Primer Parcial",
+        tema: "5. Medición del Estado de Salud e Indicadores",
+        pregunta: "26. Una población presenta una reducción en las muertes por una enfermedad después de implementar un programa de prevención. Sin embargo, al analizar la situación se observa que persisten diferencias importantes entre zonas urbanas y rurales. ¿Qué sería más apropiado hacer antes de concluir que el problema está resuelto?",
+        opciones: [
+          "A) Considerar únicamente el resultado general de la población.",
+          "B) Analizar la distribución del problema entre diferentes grupos y territorios.",
+          "C) Suspender el programa porque todavía existen casos.",
+          "D) Concluir que las diferencias se deben exclusivamente a factores individuales."
+        ],
+        correcta: 1,
+        explicacion: "Los promedios globales pueden enmascarar inequidades territoriales o socioeconómicas; desagregar los datos permite focalizar intervenciones donde persiste la brecha."
+      },
+      {
+        id: 27,
+        parcial: "Primer Parcial",
+        tema: "5. Medición del Estado de Salud e Indicadores",
+        pregunta: "27. En una ciudad ocurrieron 120 defunciones durante un año en una población de 100 000 habitantes. ¿Qué indicador permite expresar la frecuencia de defunciones en esa población?",
+        opciones: [
+          "A) Tasa de mortalidad.",
+          "B) Prevalencia.",
+          "C) Incidencia acumulada.",
+          "D) Tasa de natalidad."
+        ],
+        correcta: 0,
+        explicacion: "La tasa de mortalidad relaciona el número de defunciones ocurridas en un periodo determinado con la población expuesta al riesgo (en este caso, 120 por cada 100,000 habitantes/año)."
+      },
+      {
+        id: 28,
+        parcial: "Primer Parcial",
+        tema: "5. Medición del Estado de Salud e Indicadores",
+        pregunta: "28. Un municipio compara la mortalidad infantil entre diferentes años para evaluar si sus programas de atención materno-infantil han tenido algún efecto. ¿Qué utilidad de los indicadores de salud está aplicando?",
+        opciones: [
+          "A) Identificación y evaluación de cambios en el estado de salud de la población.",
+          "B) Diagnóstico individual de enfermedades.",
+          "C) Determinación del tratamiento farmacológico.",
+          "D) Sustitución de los registros epidemiológicos."
+        ],
+        correcta: 0,
+        explicacion: "El seguimiento longitudinal de indicadores sensibles como la tasa de mortalidad infantil permite monitorear tendencias y evaluar la efectividad de intervenciones sanitarias."
+      },
+      {
+        id: 29,
+        parcial: "Primer Parcial",
+        tema: "6. Instrumentos de Calidad de Vida Relacionada con la Salud",
+        pregunta: "29. Un servicio de Salud Pública necesita aplicar un instrumento breve para comparar el estado de salud relacionado con la calidad de vida entre diferentes grupos de población. El equipo requiere una herramienta que evalúe dimensiones como movilidad, autocuidado, actividades habituales, dolor/malestar y ansiedad/depresión, además de una valoración global del estado de salud. ¿Cuál instrumento corresponde mejor a esta descripción?",
+        opciones: [
+          "A) SF-36",
+          "B) WHOQOL-BREF",
+          "C) EQ-5D",
+          "D) Historia clínica"
+        ],
+        correcta: 2,
+        explicacion: "El cuestionario EuroQol-5D (EQ-5D) evalúa precisamente cinco dimensiones (movilidad, cuidado personal, actividades cotidianas, dolor/malestar y ansiedad/depresión) más una escala visual analógica (EVA) global."
+      },
+      {
+        id: 30,
+        parcial: "Primer Parcial",
+        tema: "6. Instrumentos de Calidad de Vida Relacionada con la Salud",
+        pregunta: "30. Un equipo de Salud Pública desea evaluar cómo una enfermedad crónica está afectando diferentes dimensiones relacionadas con la salud de un grupo de pacientes, incluyendo funcionamiento físico, limitaciones para realizar actividades, dolor, salud general, vitalidad, funcionamiento social y aspectos emocionales. ¿Cuál instrumento sería el más congruente con este objetivo?",
+        opciones: [
+          "A) EQ-5D, porque se centra exclusivamente en la percepción de salud general.",
+          "B) WHOQOL-BREF, porque evalúa únicamente las limitaciones físicas producidas por la enfermedad.",
+          "C) SF-36, porque permite explorar diversas dimensiones relacionadas con el estado de salud y el funcionamiento.",
+          "D) Un registro de mortalidad, porque permite conocer directamente la calidad de vida de la población."
+        ],
+        correcta: 2,
+        explicacion: "El cuestionario SF-36 (Short Form-36) contiene 36 ítems agrupados en 8 escalas: función física, rol físico, dolor corporal, salud general, vitalidad, función social, rol emocional y salud mental."
+      },
+
+      // ================= SEGUNDO PARCIAL (31 - 60) =================
+      {
+        id: 31,
+        parcial: "Segundo Parcial",
+        tema: "1. Interpretación Epidemiológica (Caso San Hipólito)",
+        contexto: "Caso San Hipólito (20,000 hab., diagnóstico 2025): 2,400 personas con diabetes tipo 2 (300 diagnosticadas por primera vez en 2025), 150 casos nuevos de dengue, 12 defunciones por enfermedades crónicas. 35% sin acceso regular a salud; falta de agua potable, residuos y transporte en colonias periféricas. Aumento de crónicas en los últimos 20 años sin desaparición de infecciosas.",
+        pregunta: "1. El director del centro de salud desea evaluar la aparición de diabetes durante 2025, sin incluir a las personas diagnosticadas en años anteriores. ¿Qué indicador debe utilizar?",
+        opciones: [
+          "A) Incidencia",
+          "B) Prevalencia",
+          "C) Mortalidad",
+          "D) Transición epidemiológica",
+          "E) Determinantes sociales de la salud"
+        ],
+        correcta: 0,
+        explicacion: "La incidencia mide exclusivamente los casos nuevos que aparecen en una población en riesgo durante un periodo específico (los 300 nuevos diagnósticos de 2025)."
+      },
+      {
+        id: 32,
+        parcial: "Segundo Parcial",
+        tema: "1. Interpretación Epidemiológica (Caso San Hipólito)",
+        contexto: "Caso San Hipólito (20,000 hab., diagnóstico 2025): 2,400 personas con diabetes tipo 2 (300 diagnosticadas por primera vez en 2025), 150 casos nuevos de dengue, 12 defunciones por enfermedades crónicas.",
+        pregunta: "2. Para planear la compra de medicamentos, las autoridades necesitan conocer cuántos habitantes viven con diabetes, independientemente del año de diagnóstico. ¿Qué indicador resulta más útil?",
+        opciones: [
+          "A) Incidencia",
+          "B) Prevalencia",
+          "C) Mortalidad",
+          "D) Transición epidemiológica",
+          "E) Determinantes sociales de la salud"
+        ],
+        correcta: 1,
+        explicacion: "La prevalencia contabiliza la totalidad de casos existentes (nuevos y antiguos: los 2,400 pacientes) en un momento o periodo dado, siendo clave para planificar insumos terapéuticos."
+      },
+      {
+        id: 33,
+        parcial: "Segundo Parcial",
+        tema: "1. Interpretación Epidemiológica (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: En los últimos 20 años, el municipio ha experimentado un incremento de enfermedades crónicas, aunque continúan presentándose brotes de enfermedades infecciosas.",
+        pregunta: "3. Al analizar los últimos 20 años, se observa un aumento de enfermedades crónicas sin que desaparezcan las infecciosas. ¿Qué proceso poblacional permite interpretar este cambio?",
+        opciones: [
+          "A) Incidencia",
+          "B) Prevalencia",
+          "C) Mortalidad",
+          "D) Transición epidemiológica",
+          "E) Determinantes sociales de la salud"
+        ],
+        correcta: 3,
+        explicacion: "La transición epidemiológica describe el cambio histórico en los patrones de morbimortalidad desde el predominio de infecciones hacia enfermedades crónico-degenerativas (en países de ingresos medios suele darse una transición polarizada o prolongada)."
+      },
+      {
+        id: 34,
+        parcial: "Segundo Parcial",
+        tema: "1. Interpretación Epidemiológica (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: En las colonias periféricas existen problemas de suministro de agua potable, acumulación de residuos y dificultades de transporte.",
+        pregunta: "4. Las colonias con menor disponibilidad de agua potable y transporte presentan mayores dificultades para prevenir enfermedades y recibir atención médica. ¿Qué concepto explica la influencia de estas condiciones?",
+        opciones: [
+          "A) Incidencia",
+          "B) Prevalencia",
+          "C) Mortalidad",
+          "D) Transición epidemiológica",
+          "E) Determinantes sociales de la salud"
+        ],
+        correcta: 4,
+        explicacion: "Los determinantes sociales de la salud son las circunstancias en que las personas nacen, crecen, viven, trabajan y envejecen (servicios básicos, infraestructura, transporte) que condicionan su estado sanitario."
+      },
+      {
+        id: 35,
+        parcial: "Segundo Parcial",
+        tema: "1. Interpretación Epidemiológica (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: Durante 2025 se registraron 12 defunciones por complicaciones de enfermedades crónicas en una población de 20,000 habitantes.",
+        pregunta: "5. Para evaluar las consecuencias fatales de las enfermedades crónicas, el municipio decide analizar las defunciones registradas durante 2025. ¿Qué indicador debe emplear?",
+        opciones: [
+          "A) Incidencia",
+          "B) Prevalencia",
+          "C) Mortalidad",
+          "D) Transición epidemiológica",
+          "E) Determinantes sociales de la salud"
+        ],
+        correcta: 2,
+        explicacion: "La mortalidad cuantifica la frecuencia de muertes ocurridas en una población durante un periodo determinado y refleja la letalidad o severidad de los daños a la salud."
+      },
+      {
+        id: 36,
+        parcial: "Segundo Parcial",
+        tema: "2. Decisiones de Intervención Sanitaria (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: Las autoridades proponen campañas de alimentación saludable, detección oportuna de diabetes, control de criaderos de mosquitos y rehabilitación de pacientes con complicaciones crónicas.",
+        pregunta: "6. Ante el incremento de dengue, las autoridades eliminan criaderos de mosquitos y realizan acciones de control del vector antes de que aparezcan nuevos casos. ¿A qué nivel de prevención corresponde principalmente esta intervención?",
+        opciones: [
+          "A) Prevención primaria",
+          "B) Prevención secundaria",
+          "C) Prevención terciaria",
+          "D) Promoción de la salud",
+          "E) Morbilidad"
+        ],
+        correcta: 0,
+        explicacion: "El control vectorial y saneamiento ambiental interrumpen la cadena de transmisión antes de la infección humana, constituyendo una medida clásica de prevención primaria."
+      },
+      {
+        id: 37,
+        parcial: "Segundo Parcial",
+        tema: "2. Decisiones de Intervención Sanitaria (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: Diagnóstico epidemiológico de frecuencia y distribución de casos de dengue y diabetes.",
+        pregunta: "7. El equipo epidemiológico analiza la frecuencia y distribución de los casos de dengue y diabetes para determinar cuáles enfermedades generan mayor carga de enfermedad en la comunidad. ¿Qué concepto general está evaluando?",
+        opciones: [
+          "A) Prevención primaria",
+          "B) Prevención secundaria",
+          "C) Prevención terciaria",
+          "D) Promoción de la salud",
+          "E) Morbilidad"
+        ],
+        correcta: 4,
+        explicacion: "La morbilidad expresa la frecuencia con que ocurre una enfermedad o grupo de enfermedades en una población (medida habitualmente mediante tasas de incidencia y prevalencia)."
+      },
+      {
+        id: 38,
+        parcial: "Segundo Parcial",
+        tema: "2. Decisiones de Intervención Sanitaria (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: Rehabilitación de pacientes con complicaciones crónicas.",
+        pregunta: "8. Los pacientes con neuropatía diabética reciben rehabilitación y seguimiento para disminuir la discapacidad y preservar su autonomía. ¿Qué nivel de prevención se aplica?",
+        opciones: [
+          "A) Prevención primaria",
+          "B) Prevención secundaria",
+          "C) Prevención terciaria",
+          "D) Promoción de la salud",
+          "E) Morbilidad"
+        ],
+        correcta: 2,
+        explicacion: "La prevención terciaria interviene cuando la enfermedad ya está establecida y ha producido secuelas, buscando limitar el daño, rehabilitar y reintegrar funcionalmente al paciente."
+      },
+      {
+        id: 39,
+        parcial: "Segundo Parcial",
+        tema: "2. Decisiones de Intervención Sanitaria (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: Campañas de alimentación saludable y fomento de entornos activos.",
+        pregunta: "9. El municipio crea espacios comunitarios para realizar actividad física y promueve la participación de los habitantes en decisiones sobre alimentación y estilos de vida saludables. ¿Qué estrategia representa principalmente?",
+        opciones: [
+          "A) Prevención primaria",
+          "B) Prevención secundaria",
+          "C) Prevención terciaria",
+          "D) Promoción de la salud",
+          "E) Morbilidad"
+        ],
+        correcta: 3,
+        explicacion: "La creación de entornos favorables y el empoderamiento comunitario para adoptar estilos de vida saludables definen a la promoción de la salud."
+      },
+      {
+        id: 40,
+        parcial: "Segundo Parcial",
+        tema: "2. Decisiones de Intervención Sanitaria (Caso San Hipólito)",
+        contexto: "Caso San Hipólito: Detección oportuna de diabetes en población aparentemente sana.",
+        pregunta: "10. El centro de salud organiza pruebas de glucosa para identificar oportunamente a personas con diabetes aún no diagnosticada y comenzar su tratamiento. ¿Qué nivel de prevención se aplica?",
+        opciones: [
+          "A) Prevención primaria",
+          "B) Prevención secundaria",
+          "C) Prevención terciaria",
+          "D) Promoción de la salud",
+          "E) Morbilidad"
+        ],
+        correcta: 1,
+        explicacion: "El tamizaje (cribado) y diagnóstico precoz para instaurar tratamiento oportuno antes de complicaciones corresponde a la prevención secundaria."
+      },
+      {
+        id: 41,
+        parcial: "Segundo Parcial",
+        tema: "3. Análisis de Desigualdades (Comunidad A vs Comunidad B)",
+        contexto: "Comparación regional (10,000 hab. c/u) — Comunidad A vs Comunidad B: Pobreza (15% vs 65%), Rezago educativo (8% vs 35%), Sin agua potable (3% vs 40%), Sin acceso efectivo a atención médica (10% vs 45%), Desnutrición infantil (20 vs 180 casos).",
+        pregunta: "11. El gobierno propone asignar la misma cantidad de recursos sanitarios por habitante a ambas comunidades, sin considerar sus diferentes necesidades. ¿Qué principio está aplicando?",
+        opciones: [
+          "A) Igualdad",
+          "B) Equidad",
+          "C) Disparidad en salud",
+          "D) Determinantes sociales de la salud",
+          "E) Indicadores sociodemográficos"
+        ],
+        correcta: 0,
+        explicacion: "La igualdad consiste en distribuir exactamente los mismos recursos a todos por igual, sin ajustar según el grado de necesidad o vulnerabilidad de cada grupo."
+      },
+      {
+        id: 42,
+        parcial: "Segundo Parcial",
+        tema: "3. Análisis de Desigualdades (Comunidad A vs Comunidad B)",
+        contexto: "Comparación regional — Comunidad A: 20 casos de desnutrición infantil vs Comunidad B: 180 casos de desnutrición infantil (ambas con 10,000 habitantes).",
+        pregunta: "12. El equipo de investigación identifica que la diferencia de casos de desnutrición infantil entre ambas comunidades refleja una brecha importante en sus condiciones de salud. ¿Qué concepto describe esta diferencia?",
+        opciones: [
+          "A) Igualdad",
+          "B) Equidad",
+          "C) Disparidad en salud",
+          "D) Determinantes sociales de la salud",
+          "E) Indicadores sociodemográficos"
+        ],
+        correcta: 2,
+        explicacion: "Una disparidad (o desigualdad) en salud es una diferencia sistemática, medible y evitable en la carga de enfermedad o resultados sanitarios entre grupos poblacionales."
+      },
+      {
+        id: 43,
+        parcial: "Segundo Parcial",
+        tema: "3. Análisis de Desigualdades (Comunidad A vs Comunidad B)",
+        contexto: "Comparación regional — Comunidad B presenta 65% de pobreza, 45% sin acceso médico y 180 casos de desnutrición infantil.",
+        pregunta: "13. Tras revisar los datos, se decide asignar más personal sanitario y recursos a la comunidad B para reducir sus desventajas de acceso. ¿Qué principio orienta esta decisión?",
+        opciones: [
+          "A) Igualdad",
+          "B) Equidad",
+          "C) Disparidad en salud",
+          "D) Determinantes sociales de la salud",
+          "E) Indicadores sociodemográficos"
+        ],
+        correcta: 1,
+        explicacion: "La equidad en salud implica distribuir los recursos de forma proporcional a las necesidades diferenciales para eliminar brechas injustas y evitables."
+      },
+      {
+        id: 44,
+        parcial: "Segundo Parcial",
+        tema: "3. Análisis de Desigualdades (Comunidad A vs Comunidad B)",
+        contexto: "Comparación regional — Caracterización poblacional de las comunidades A y B.",
+        pregunta: "14. Para planear servicios futuros, las autoridades recopilan datos sobre edad, sexo, escolaridad, ocupación y características de los hogares. ¿Qué tipo de indicadores están utilizando?",
+        opciones: [
+          "A) Igualdad",
+          "B) Equidad",
+          "C) Disparidad en salud",
+          "D) Determinantes sociales de la salud",
+          "E) Indicadores sociodemográficos"
+        ],
+        correcta: 4,
+        explicacion: "Las variables que describen la estructura, composición y condiciones socioeconómicas básicas de una población (edad, sexo, educación, ocupación, vivienda) son indicadores sociodemográficos."
+      },
+      {
+        id: 45,
+        parcial: "Segundo Parcial",
+        tema: "3. Análisis de Desigualdades (Comunidad A vs Comunidad B)",
+        contexto: "Comparación regional — Comunidad B: 40% de viviendas sin agua potable, 65% en pobreza y largas distancias de transporte.",
+        pregunta: "15. Se observa que la falta de agua potable, la pobreza y las dificultades de transporte contribuyen a los problemas sanitarios de la comunidad B. ¿Qué concepto permite explicar estas influencias?",
+        opciones: [
+          "A) Igualdad",
+          "B) Equidad",
+          "C) Disparidad en salud",
+          "D) Determinantes sociales de la salud",
+          "E) Indicadores sociodemográficos"
+        ],
+        correcta: 3,
+        explicacion: "El nivel socioeconómico, el acceso a agua segura y la infraestructura de transporte son determinantes sociales estructurales e intermedios que explican la mayor carga de enfermedad."
+      },
+      {
+        id: 46,
+        parcial: "Segundo Parcial",
+        tema: "4. Sistemas y Modelos de Salud",
+        contexto: "En la región operan instituciones de seguridad social, servicios públicos para población sin seguridad social y establecimientos privados, estudiándose modelos de financiamiento y organización.",
+        pregunta: "16. Una propuesta plantea financiar la atención sanitaria principalmente mediante impuestos generales, garantizando servicios públicos según las necesidades de la población. ¿Con qué modelo se relaciona?",
+        opciones: [
+          "A) Modelo privado o liberal",
+          "B) Modelo Beveridge",
+          "C) Modelo socialista o estatal",
+          "D) Modelo público unificado",
+          "E) Fragmentación de los servicios de salud"
+        ],
+        correcta: 1,
+        explicacion: "El modelo Beveridge (Servicio Nacional de Salud, como el del Reino Unido) se financia mayoritariamente vía impuestos generales y ofrece cobertura universal gratuita o casi gratuita."
+      },
+      {
+        id: 47,
+        parcial: "Segundo Parcial",
+        tema: "4. Sistemas y Modelos de Salud",
+        pregunta: "17. Un grupo propone que la atención dependa principalmente de prestadores privados y pagos individuales o seguros voluntarios, con participación limitada del Estado. ¿Qué modelo representa?",
+        opciones: [
+          "A) Modelo privado o liberal",
+          "B) Modelo Beveridge",
+          "C) Modelo socialista o estatal",
+          "D) Modelo público unificado",
+          "E) Fragmentación de los servicios de salud"
+        ],
+        correcta: 0,
+        explicacion: "En el modelo liberal o de libre mercado la salud se trata principalmente como un bien de consumo financiado por pago directo (bolsillo) o seguros privados voluntarios."
+      },
+      {
+        id: 48,
+        parcial: "Segundo Parcial",
+        tema: "4. Sistemas y Modelos de Salud",
+        pregunta: "18. En la región, los pacientes deben repetir estudios y trámites al trasladarse entre instituciones que no comparten información ni coordinan la atención. ¿Qué problema organizativo se presenta?",
+        opciones: [
+          "A) Modelo privado o liberal",
+          "B) Modelo Beveridge",
+          "C) Modelo socialista o estatal",
+          "D) Modelo público unificado",
+          "E) Fragmentación de los servicios de salud"
+        ],
+        correcta: 4,
+        explicacion: "La fragmentación ocurre cuando coexisten múltiples subsistemas o unidades que operan sin integración ni coordinación clínica, provocando duplicidad de estudios y pérdida de continuidad."
+      },
+      {
+        id: 49,
+        parcial: "Segundo Parcial",
+        tema: "4. Sistemas y Modelos de Salud",
+        pregunta: "19. Otra propuesta plantea que el Estado sea propietario y administrador de la mayor parte de los establecimientos sanitarios, centralizando la planificación y la prestación de servicios. ¿Qué modelo describe?",
+        opciones: [
+          "A) Modelo privado o liberal",
+          "B) Modelo Beveridge",
+          "C) Modelo socialista o estatal",
+          "D) Modelo público unificado",
+          "E) Fragmentación de los servicios de salud"
+        ],
+        correcta: 2,
+        explicacion: "El modelo socialista o Semashko se caracteriza por la propiedad estatal total de la infraestructura sanitaria, planificación centralizada y financiamiento presupuestario."
+      },
+      {
+        id: 50,
+        parcial: "Segundo Parcial",
+        tema: "4. Sistemas y Modelos de Salud",
+        pregunta: "20. Las autoridades proponen integrar los distintos servicios públicos en una sola red nacional, con administración y organización comunes, para evitar duplicidades. ¿Qué modelo de organización se busca establecer?",
+        opciones: [
+          "A) Modelo privado o liberal",
+          "B) Modelo Beveridge",
+          "C) Modelo socialista o estatal",
+          "D) Modelo público unificado",
+          "E) Fragmentación de los servicios de salud"
+        ],
+        correcta: 3,
+        explicacion: "El modelo público unificado busca superar la segmentación y fragmentación integrando los subsistemas públicos bajo una rectoría, administración y red de servicios común."
+      },
+      {
+        id: 51,
+        parcial: "Segundo Parcial",
+        tema: "5. Características y Comportamiento de los Problemas de Salud",
+        pregunta: "21. En una región se detectan casos de una enfermedad que aparecen agrupados temporalmente entre personas que comparten espacios cerrados. La investigación identifica un agente infeccioso y una vía de propagación entre individuos. ¿A qué categoría corresponde?",
+        opciones: [
+          "A) Enfermedades no transmisibles",
+          "B) Factores de riesgo modificables",
+          "C) Patrones epidemiológicos",
+          "D) Enfermedades transmisibles",
+          "E) Factores de riesgo no modificables"
+        ],
+        correcta: 3,
+        explicacion: "Las enfermedades transmisibles son causadas por agentes biológicos específicos (virus, bacterias, parásitos, hongos) capaces de propagarse directa o indirectamente de un huésped a otro."
+      },
+      {
+        id: 52,
+        parcial: "Segundo Parcial",
+        tema: "5. Características y Comportamiento de los Problemas de Salud",
+        pregunta: "22. Dos grupos poblacionales presentan diferencias en la frecuencia de enfermedades cardiovasculares. Los investigadores analizan la distribución de casos según edad, territorio, ocupación y periodo del año para identificar regularidades. ¿Qué están estudiando principalmente?",
+        opciones: [
+          "A) Enfermedades no transmisibles",
+          "B) Factores de riesgo modificables",
+          "C) Patrones epidemiológicos",
+          "D) Enfermedades transmisibles",
+          "E) Factores de riesgo no modificables"
+        ],
+        correcta: 2,
+        explicacion: "El análisis sistemático de la distribución de los eventos de salud según persona (edad, ocupación), lugar (territorio) y tiempo (estacionalidad) define los patrones epidemiológicos."
+      },
+      {
+        id: 53,
+        parcial: "Segundo Parcial",
+        tema: "5. Características y Comportamiento de los Problemas de Salud",
+        pregunta: "23. Un programa busca reducir el riesgo cardiovascular mediante intervenciones sobre consumo de tabaco, sedentarismo y alimentación, sin poder modificar la edad o los antecedentes familiares. ¿Sobre qué categoría de factores actúa?",
+        opciones: [
+          "A) Enfermedades no transmisibles",
+          "B) Factores de riesgo modificables",
+          "C) Patrones epidemiológicos",
+          "D) Enfermedades transmisibles",
+          "E) Factores de riesgo no modificables"
+        ],
+        correcta: 1,
+        explicacion: "El tabaquismo, la inactividad física y la dieta inadecuada son factores de riesgo conductuales/modificables susceptibles de cambio mediante intervenciones preventivas."
+      },
+      {
+        id: 54,
+        parcial: "Segundo Parcial",
+        tema: "5. Características y Comportamiento de los Problemas de Salud",
+        pregunta: "24. Un paciente presenta predisposición hereditaria a una enfermedad metabólica. Aunque modifica su alimentación y actividad física, dicha predisposición permanece. ¿Cómo se clasifica ese componente del riesgo?",
+        opciones: [
+          "A) Enfermedades no transmisibles",
+          "B) Factores de riesgo modificables",
+          "C) Patrones epidemiológicos",
+          "D) Enfermedades transmisibles",
+          "E) Factores de riesgo no modificables"
+        ],
+        correcta: 4,
+        explicacion: "La carga genética, los antecedentes heredofamiliares, la edad y el sexo biológico constituyen factores de riesgo no modificables."
+      },
+      {
+        id: 55,
+        parcial: "Segundo Parcial",
+        tema: "5. Características y Comportamiento de los Problemas de Salud",
+        pregunta: "25. Una enfermedad presenta evolución prolongada, no requiere un agente infeccioso para propagarse y se relaciona con factores metabólicos, ambientales y conductuales. ¿En qué categoría se clasifica?",
+        opciones: [
+          "A) Enfermedades no transmisibles",
+          "B) Factores de riesgo modificables",
+          "C) Patrones epidemiológicos",
+          "D) Enfermedades transmisibles",
+          "E) Factores de riesgo no modificables"
+        ],
+        correcta: 0,
+        explicacion: "Las enfermedades no transmisibles (ENT o crónicas, como diabetes, cardiopatías o cáncer) son de larga duración, etiología multifactorial y no se contagian entre personas."
+      },
+      {
+        id: 56,
+        parcial: "Segundo Parcial",
+        tema: "6. Funciones y Componentes de los Sistemas de Salud",
+        pregunta: "26. Un hospital dispone de personal, medicamentos y equipo suficiente, pero las auditorías identifican errores frecuentes de medicación y ausencia de protocolos de seguridad del paciente. ¿Qué dimensión presenta la deficiencia más directa?",
+        opciones: [
+          "A) Financiamiento sanitario",
+          "B) Rectoría del sistema de salud",
+          "C) Organización de los servicios de salud",
+          "D) Protección financiera",
+          "E) Calidad de la atención sanitaria"
+        ],
+        correcta: 4,
+        explicacion: "La seguridad del paciente, la estandarización clínica y la prevención de eventos adversos son componentes esenciales de la calidad de la atención sanitaria."
+      },
+      {
+        id: 57,
+        parcial: "Segundo Parcial",
+        tema: "6. Funciones y Componentes de los Sistemas de Salud",
+        pregunta: "27. Un país modifica los mecanismos de recaudación, agrupación y asignación de recursos económicos destinados a sostener la atención médica. ¿Qué función del sistema está reformando principalmente?",
+        opciones: [
+          "A) Financiamiento sanitario",
+          "B) Rectoría del sistema de salud",
+          "C) Organización de los servicios de salud",
+          "D) Protección financiera",
+          "E) Calidad de la atención sanitaria"
+        ],
+        correcta: 0,
+        explicacion: "Según el marco de la OMS, la función de financiamiento sanitario comprende tres subfunciones: recaudación de fondos, mancomunación (agrupación de riesgos) y compra/asignación de servicios."
+      },
+      {
+        id: 58,
+        parcial: "Segundo Parcial",
+        tema: "6. Funciones y Componentes de los Sistemas de Salud",
+        pregunta: "28. Una autoridad sanitaria establece normas obligatorias, supervisa su cumplimiento y define prioridades nacionales para orientar tanto a instituciones públicas como privadas. ¿Qué función está ejerciendo?",
+        opciones: [
+          "A) Financiamiento sanitario",
+          "B) Rectoría del sistema de salud",
+          "C) Organización de los servicios de salud",
+          "D) Protección financiera",
+          "E) Calidad de la atención sanitaria"
+        ],
+        correcta: 1,
+        explicacion: "La rectoría (stewardship) es la función indelegable de la autoridad sanitaria de formular políticas, regular, vigilar el cumplimiento normativo y conducir estratégicamente el sistema."
+      },
+      {
+        id: 59,
+        parcial: "Segundo Parcial",
+        tema: "6. Funciones y Componentes de los Sistemas de Salud",
+        pregunta: "29. Un sistema reorganiza sus unidades para establecer rutas de referencia y contrarreferencia entre atención primaria, especialidades y hospitales, buscando evitar duplicidades y mejorar la continuidad asistencial. ¿Qué componente modifica principalmente?",
+        opciones: [
+          "A) Financiamiento sanitario",
+          "B) Rectoría del sistema de salud",
+          "C) Organización de los servicios de salud",
+          "D) Protección financiera",
+          "E) Calidad de la atención sanitaria"
+        ],
+        correcta: 2,
+        explicacion: "La estructuración por niveles de atención y los mecanismos de referencia y contrarreferencia pertenecen a la organización y prestación de los servicios de salud."
+      },
+      {
+        id: 60,
+        parcial: "Segundo Parcial",
+        tema: "6. Funciones y Componentes de los Sistemas de Salud",
+        pregunta: "30. Una familia recibe atención hospitalaria, pero debe vender parte de su patrimonio para pagar medicamentos y procedimientos. ¿Qué dimensión del sistema resulta insuficiente, aun cuando el servicio médico fue proporcionado?",
+        opciones: [
+          "A) Financiamiento sanitario",
+          "B) Rectoría del sistema de salud",
+          "C) Organización de los servicios de salud",
+          "D) Protección financiera",
+          "E) Calidad de la atención sanitaria"
+        ],
+        correcta: 3,
+        explicacion: "La protección financiera garantiza que el uso de los servicios de salud no exponga a las familias a gastos catastróficos o empobrecedores de bolsillo."
+      },
+
+      // ================= TERCER PARCIAL (61 - 90) =================
+      {
+        id: 61,
+        parcial: "Tercer Parcial",
+        tema: "1. Multidisciplinariedad y Métodos en Salud Pública",
+        pregunta: "1. ¿Por qué es necesario que diferentes disciplinas participen en la solución de los problemas de Salud Pública?",
+        opciones: [
+          "A) Porque cada disciplina debe resolver los problemas de salud de manera independiente.",
+          "B) Porque los problemas de salud dependen principalmente de factores biológicos.",
+          "C) Porque los problemas de salud tienen causas biológicas, sociales, económicas y ambientales.",
+          "D) Porque todas las disciplinas utilizan los mismos métodos de investigación."
+        ],
+        correcta: 2,
+        explicacion: "Dado que la salud está determinada por factores biológicos, sociales, económicos y ambientales, su análisis e intervención exigen la convergencia interdisciplinaria."
+      },
+      {
+        id: 62,
+        parcial: "Tercer Parcial",
+        tema: "1. Multidisciplinariedad y Métodos en Salud Pública",
+        pregunta: "2. En una comunidad se presenta un brote de dengue. Se realizan las siguientes actividades:\n• Identificar las características biológicas del virus.\n• Investigar en qué colonias se concentran los casos.\n• Calcular el porcentaje de personas afectadas.\n¿Qué disciplinas participan, respectivamente?",
+        opciones: [
+          "A) Biomédicas, epidemiológicas y cuantitativas.",
+          "B) Epidemiológicas, biomédicas y sociales.",
+          "C) Cuantitativas, ambientales y biomédicas.",
+          "D) Biomédicas, cuantitativas y epidemiológicas."
+        ],
+        correcta: 0,
+        explicacion: "Caracterizar el virus corresponde a ciencias biomédicas (virología); mapear la distribución espacial del brote a la epidemiología; y calcular proporciones/tasas a métodos cuantitativos (bioestadística)."
+      },
+      {
+        id: 63,
+        parcial: "Tercer Parcial",
+        tema: "1. Multidisciplinariedad y Métodos en Salud Pública",
+        pregunta: "3. Una comunidad presenta una baja cobertura de vacunación, a pesar de contar con suficientes vacunas. Se desea conocer las creencias, los temores y las razones por las que las personas rechazan la vacunación. ¿Qué método sería el más adecuado?",
+        opciones: [
+          "A) Método bioestadístico.",
+          "B) Método demográfico.",
+          "C) Método de planificación y evaluación.",
+          "D) Método cualitativo y participativo."
+        ],
+        correcta: 3,
+        explicacion: "Los métodos cualitativos y participativos (entrevistas, grupos focales, investigación-acción) permiten comprender significados, percepciones culturales y barreras subjetivas."
+      },
+      {
+        id: 64,
+        parcial: "Tercer Parcial",
+        tema: "1. Multidisciplinariedad y Métodos en Salud Pública",
+        pregunta: "4. Las autoridades sanitarias desean comparar dos programas de prevención de diabetes para determinar cuál genera mayores beneficios en salud con los recursos económicos disponibles. ¿Qué método deben utilizar?",
+        opciones: [
+          "A) Método cualitativo y participativo.",
+          "B) Método de planificación y evaluación.",
+          "C) Método bioestadístico y demográfico.",
+          "D) Método de vigilancia epidemiológica."
+        ],
+        correcta: 1,
+        explicacion: "La planificación y evaluación sanitaria (incluyendo evaluaciones económicas como costo-efectividad) compara alternativas de intervención respecto a sus resultados y costos."
+      },
+      {
+        id: 65,
+        parcial: "Tercer Parcial",
+        tema: "2. Vigilancia Epidemiológica",
+        pregunta: "5. Ante el aumento de casos de una enfermedad infecciosa, el personal de salud realiza visitas domiciliarias para identificar personas enfermas que todavía no han acudido a consulta. ¿Qué tipo de vigilancia epidemiológica está realizando?",
+        opciones: [
+          "A) Vigilancia activa.",
+          "B) Vigilancia pasiva.",
+          "C) Vigilancia centinela.",
+          "D) Vigilancia sindrómica."
+        ],
+        correcta: 0,
+        explicacion: "En la vigilancia activa, el equipo de salud busca intencionadamente los casos en la comunidad (búsqueda domiciliaria, encuestas, revisión de registros) sin esperar la notificación espontánea."
+      },
+      {
+        id: 66,
+        parcial: "Tercer Parcial",
+        tema: "2. Vigilancia Epidemiológica",
+        pregunta: "6. Las autoridades sanitarias seleccionan cinco hospitales estratégicos para monitorear de manera intensiva el comportamiento de las enfermedades respiratorias. ¿Qué modalidad de vigilancia epidemiológica están utilizando?",
+        opciones: [
+          "A) Vigilancia pasiva.",
+          "B) Vigilancia sindrómica.",
+          "C) Vigilancia centinela.",
+          "D) Vigilancia activa."
+        ],
+        correcta: 2,
+        explicacion: "La vigilancia centinela selecciona unidades o sitios estratégicos representativos para recolectar datos detallados y de alta calidad sobre eventos específicos."
+      },
+      {
+        id: 67,
+        parcial: "Tercer Parcial",
+        tema: "2. Vigilancia Epidemiológica",
+        pregunta: "7. En un centro de salud se detecta un incremento de pacientes con fiebre, dolor muscular y dolor de cabeza. Sin esperar la confirmación de los diagnósticos mediante pruebas de laboratorio, se genera una alerta epidemiológica. ¿Qué tipo de vigilancia se está aplicando?",
+        opciones: [
+          "A) Vigilancia centinela.",
+          "B) Vigilancia activa.",
+          "C) Vigilancia pasiva.",
+          "D) Vigilancia sindrómica."
+        ],
+        correcta: 3,
+        explicacion: "La vigilancia sindrómica monitorea agrupaciones de signos y síntomas clínicos inespecíficos antes de la confirmación etiológica para emitir alertas tempranas."
+      },
+      {
+        id: 68,
+        parcial: "Tercer Parcial",
+        tema: "2. Vigilancia Epidemiológica",
+        pregunta: "8. Durante un brote de dengue, las autoridades sanitarias realizan diferentes actividades. ¿Cuál es el orden correcto del ciclo de vigilancia epidemiológica?",
+        opciones: [
+          "A) Análisis de datos, respuesta, recolección y difusión.",
+          "B) Recolección de datos, análisis, difusión y respuesta.",
+          "C) Difusión, recolección de datos, respuesta y análisis.",
+          "D) Recolección de datos, respuesta, análisis y difusión."
+        ],
+        correcta: 1,
+        explicacion: "La vigilancia epidemiológica sigue la secuencia continua: recolección sistemática de datos → análisis e interpretación → difusión oportuna de información → acción/respuesta sanitaria."
+      },
+      {
+        id: 69,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "9. ¿Cuáles son las tres dimensiones del desarrollo sostenible que contempla la Agenda 2030?",
+        opciones: [
+          "A) Política, sanitaria y educativa.",
+          "B) Económica, tecnológica y cultural.",
+          "C) Social, económica y ambiental.",
+          "D) Ambiental, sanitaria y demográfica."
+        ],
+        correcta: 2,
+        explicacion: "La Agenda 2030 de la ONU integra de manera indivisible tres dimensiones del desarrollo sostenible: social, económica y ambiental."
+      },
+      {
+        id: 70,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "10. ¿Cuál es una de las principales diferencias entre los Objetivos de Desarrollo del Milenio (ODM) y los Objetivos de Desarrollo Sostenible (ODS)?",
+        opciones: [
+          "A) Los ODM tenían un enfoque más fragmentado, mientras que los ODS tienen un enfoque integral y universal.",
+          "B) Los ODM consideraban los determinantes sociales y los ODS se enfocan únicamente en las enfermedades.",
+          "C) Los ODM estaban dirigidos a todos los países y los ODS únicamente a los países en desarrollo.",
+          "D) Los ODM y los ODS tienen el mismo enfoque, pero diferente periodo de aplicación."
+        ],
+        correcta: 0,
+        explicacion: "A diferencia de los ODM (centrados en países en desarrollo con metas sectoriales), los ODS son universales (aplicables a todos los países) e integran múltiples determinantes de forma sistémica."
+      },
+      {
+        id: 71,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "11. En una comunidad rural se implementa un programa para mejorar la alimentación infantil, garantizar el acceso al agua potable y disminuir las enfermedades gastrointestinales. ¿Qué ODS se relacionan directamente con estas acciones?",
+        opciones: [
+          "A) ODS 1, 4 y 5.",
+          "B) ODS 2, 3 y 6.",
+          "C) ODS 3, 7 y 8.",
+          "D) ODS 4, 10 y 13."
+        ],
+        correcta: 1,
+        explicacion: "ODS 2 (Hambre cero y nutrición), ODS 3 (Salud y bienestar) y ODS 6 (Agua limpia y saneamiento)."
+      },
+      {
+        id: 72,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "12. Un municipio desarrolla un programa de detección oportuna de diabetes e hipertensión arterial, promueve la actividad física y proporciona servicios de atención psicológica. ¿Con qué meta del ODS 3 se relacionan principalmente estas acciones?",
+        opciones: [
+          "A) Meta 3.2. Reducción de la mortalidad infantil.",
+          "B) Meta 3.3. Control de enfermedades transmisibles.",
+          "C) Meta 3.5. Prevención del abuso de sustancias.",
+          "D) Meta 3.4. Enfermedades no transmisibles y salud mental."
+        ],
+        correcta: 3,
+        explicacion: "La Meta 3.4 busca reducir en un tercio la mortalidad prematura por enfermedades no transmisibles mediante prevención y tratamiento, y promover la salud mental y el bienestar."
+      },
+      {
+        id: 73,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "13. Una familia debe utilizar gran parte de sus ingresos para pagar consultas, medicamentos y estudios de laboratorio. Como consecuencia, tiene dificultades para cubrir sus necesidades de alimentación y vivienda. ¿Qué componente de la cobertura sanitaria universal no se está cumpliendo?",
+        opciones: [
+          "A) Protección financiera.",
+          "B) Formación del personal sanitario.",
+          "C) Vigilancia epidemiológica.",
+          "D) Investigación biomédica."
+        ],
+        correcta: 0,
+        explicacion: "La cobertura sanitaria universal (Meta 3.8) exige acceso a servicios esenciales de calidad junto con protección contra riesgos financieros para evitar gastos catastróficos."
+      },
+      {
+        id: 74,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "14. Un gobierno implementa becas para formar médicos y enfermeras, mejora sus condiciones laborales y ofrece incentivos para que permanezcan trabajando en comunidades rurales. ¿Con qué meta del ODS 3 se relaciona principalmente esta estrategia?",
+        opciones: [
+          "A) Meta 3.a. Control del tabaco.",
+          "B) Meta 3.b. Investigación y desarrollo de vacunas.",
+          "C) Meta 3.c. Personal sanitario y financiamiento.",
+          "D) Meta 3.d. Alertas tempranas y gestión de riesgos."
+        ],
+        correcta: 2,
+        explicacion: "La Meta 3.c apunta a aumentar sustancialmente la financiación de la salud y la contratación, desarrollo, capacitación y retención del personal sanitario en países en desarrollo."
+      },
+      {
+        id: 75,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "15. En una región se registra un aumento de enfermedades transmitidas por mosquitos debido a cambios en la temperatura y las precipitaciones. ¿Qué ODS deben atenderse conjuntamente para abordar el problema de salud y uno de sus principales determinantes ambientales?",
+        opciones: [
+          "A) ODS 3. Salud y bienestar, y ODS 4. Educación de calidad.",
+          "B) ODS 3. Salud y bienestar, y ODS 8. Trabajo decente.",
+          "C) ODS 3. Salud y bienestar, y ODS 5. Igualdad de género.",
+          "D) ODS 3. Salud y bienestar, y ODS 13. Acción por el clima."
+        ],
+        correcta: 3,
+        explicacion: "La expansión geográfica y estacional de vectores como Aedes aegypti por el calentamiento global vincula directamente al ODS 3 con el ODS 13 (Acción por el clima)."
+      },
+      {
+        id: 76,
+        parcial: "Tercer Parcial",
+        tema: "3. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)",
+        pregunta: "16. Un país presenta simultáneamente un aumento de enfermedades como diabetes y obesidad, así como brotes frecuentes de tuberculosis y dengue. ¿Qué barrera para el cumplimiento de la Agenda 2030 se identifica en esta situación?",
+        opciones: [
+          "A) Subfinanciamiento crónico del sistema sanitario.",
+          "B) Doble carga de enfermedades crónicas e infecciosas.",
+          "C) Falta de protección financiera.",
+          "D) Insuficiente formación de personal sanitario."
+        ],
+        correcta: 1,
+        explicacion: "La coexistencia de alta prevalencia de enfermedades crónicas no transmisibles con brotes persistentes de infecciones se denomina doble carga de morbilidad."
+      },
+      {
+        id: 77,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "17. De acuerdo con el concepto de salud de Milton Terris, ¿qué elemento complementa la definición de salud establecida por la OMS?",
+        opciones: [
+          "A) La ausencia de enfermedades transmisibles.",
+          "B) El acceso a los servicios hospitalarios.",
+          "C) La capacidad de funcionamiento de las personas.",
+          "D) La ausencia de factores de riesgo ambientales."
+        ],
+        correcta: 2,
+        explicacion: "Milton Terris incorporó el aspecto objetivo y funcional: definió la salud como un estado de bienestar físico, mental y social, con capacidad de funcionamiento, y no únicamente la ausencia de afecciones."
+      },
+      {
+        id: 78,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "18. Una paciente presenta diabetes mellitus. Tiene antecedentes familiares de la enfermedad, consume alimentos con alto contenido de azúcar, vive en una comunidad sin espacios recreativos y tiene dificultades para recibir atención médica. De acuerdo con el modelo de Marc Lalonde, ¿qué determinantes de la salud están presentes?",
+        opciones: [
+          "A) Biología humana, estilos de vida y medio ambiente.",
+          "B) Estilos de vida, medio ambiente y sistema sanitario.",
+          "C) Biología humana, medio ambiente y sistema sanitario.",
+          "D) Biología humana, estilos de vida, medio ambiente y sistema sanitario."
+        ],
+        correcta: 3,
+        explicacion: "Están presentes los cuatro campos de Lalonde: antecedentes familiares (biología humana), dieta hipercalórica (estilos de vida), falta de espacios recreativos (medio ambiente) y barreras asistenciales (sistema sanitario)."
+      },
+      {
+        id: 79,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "19. Una persona tiene pocas oportunidades laborales debido a su bajo nivel educativo. Como consecuencia, vive en una vivienda con malas condiciones sanitarias. ¿Cómo se clasifican el nivel educativo y las condiciones de vivienda, respectivamente?",
+        opciones: [
+          "A) Determinante intermedio y determinante estructural.",
+          "B) Determinante estructural y determinante intermedio.",
+          "C) Ambos son determinantes estructurales.",
+          "D) Ambos son determinantes intermedios."
+        ],
+        correcta: 1,
+        explicacion: "Según el marco conceptual de la OMS sobre Determinantes Sociales de la Salud, la educación y la posición socioeconómica son determinantes estructurales, mientras que las condiciones materiales de vivienda son determinantes intermediarios."
+      },
+      {
+        id: 80,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "20. De acuerdo con la Carta de Ottawa, ¿cuál es el propósito de la promoción de la salud?",
+        opciones: [
+          "A) Permitir que las personas tengan mayor control sobre los determinantes de su salud y puedan mejorarlos.",
+          "B) Incrementar la capacidad hospitalaria para atender enfermedades.",
+          "C) Identificar enfermedades mediante estudios de diagnóstico.",
+          "D) Mejorar exclusivamente los hábitos individuales de alimentación."
+        ],
+        correcta: 0,
+        explicacion: "La Carta de Ottawa (1986) define la promoción de la salud como el proceso que proporciona a los pueblos los medios necesarios para mejorar su salud y ejercer un mayor control sobre la misma."
+      },
+      {
+        id: 81,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "21. Un grupo de habitantes identifica que la acumulación de basura favorece la aparición de enfermedades. Los vecinos establecen prioridades, organizan jornadas de limpieza y participan en la evaluación de los resultados. ¿Qué área de acción de la Carta de Ottawa se está aplicando principalmente?",
+        opciones: [
+          "A) Desarrollar aptitudes personales.",
+          "B) Reorientar los servicios de salud.",
+          "C) Reforzar la acción comunitaria.",
+          "D) Impulsar políticas públicas saludables."
+        ],
+        correcta: 2,
+        explicacion: "El reforzamiento de la acción comunitaria radica en la participación efectiva y concreta de la comunidad en la fijación de prioridades, toma de decisiones y ejecución de estrategias."
+      },
+      {
+        id: 82,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "22. Un centro de salud que anteriormente se dedicaba principalmente a atender pacientes enfermos comienza a realizar actividades de promoción de la salud, educación sanitaria, vacunación y detección oportuna de enfermedades. ¿Qué área de acción de la Carta de Ottawa representa este cambio?",
+        opciones: [
+          "A) Desarrollar entornos favorables.",
+          "B) Reorientar los servicios de salud.",
+          "C) Reforzar la acción comunitaria.",
+          "D) Desarrollar aptitudes personales."
+        ],
+        correcta: 1,
+        explicacion: "Reorientar los servicios de salud significa trascender la mera prestación de servicios clínicos y curativos para asumir un mandato preventivo y promotor de la salud."
+      },
+      {
+        id: 83,
+        parcial: "Tercer Parcial",
+        tema: "4. Modelos de Determinantes, Carta de Ottawa y APS",
+        pregunta: "23. Un municipio presenta una elevada frecuencia de enfermedades gastrointestinales debido a la contaminación del agua. Las autoridades deciden invertir todo el presupuesto en construir un hospital de alta especialidad. Desde el enfoque de la atención primaria, ¿cuál es el principal error de esta decisión?",
+        opciones: [
+          "A) No adquirir suficiente tecnología para diagnosticar las enfermedades.",
+          "B) No contratar suficientes médicos especialistas.",
+          "C) No incrementar la capacidad de atención hospitalaria.",
+          "D) Priorizar la atención curativa sin intervenir sobre los determinantes que originan las enfermedades."
+        ],
+        correcta: 3,
+        explicacion: "La Atención Primaria de Salud (APS) prioriza la prevención, el saneamiento ambiental y el primer nivel de atención resolutivo sobre el enfoque hospitalocéntrico curativo."
+      },
+      {
+        id: 84,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "24. ¿Cuál de las siguientes afirmaciones describe mejor lo que implica el derecho a la salud?",
+        opciones: [
+          "A) Garantizar que todas las personas permanezcan libres de enfermedades.",
+          "B) Garantizar únicamente la atención médica cuando las personas enferman.",
+          "C) Proporcionar servicios médicos exclusivamente a quienes tienen seguridad social.",
+          "D) Garantizar el acceso a servicios de salud y a condiciones que permitan alcanzar el mayor bienestar posible."
+        ],
+        correcta: 3,
+        explicacion: "El derecho a la salud no significa el derecho a estar sano biológicamente, sino el derecho a contar con instalaciones, bienes, servicios y condiciones subyacentes para el más alto nivel posible de salud."
+      },
+      {
+        id: 85,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "25. ¿Cuál es la diferencia entre los artículos 1.º y 4.º de la Constitución Política de los Estados Unidos Mexicanos en relación con el derecho a la salud?",
+        opciones: [
+          "A) El artículo 1.º establece el derecho a la protección de la salud y el artículo 4.º prohíbe la discriminación.",
+          "B) El artículo 1.º reconoce los derechos humanos y prohíbe la discriminación, mientras que el artículo 4.º reconoce el derecho a la protección de la salud.",
+          "C) El artículo 1.º regula los servicios hospitalarios y el artículo 4.º establece las obligaciones de los médicos.",
+          "D) Ambos artículos se refieren exclusivamente al acceso a la seguridad social."
+        ],
+        correcta: 1,
+        explicacion: "El artículo 1.º constitucional consagra la progresividad de los derechos humanos y la no discriminación; el artículo 4.º (párrafo cuarto) establece explícitamente que toda persona tiene derecho a la protección de la salud."
+      },
+      {
+        id: 86,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "26. Una comunidad cuenta con un centro de salud cercano, pero no dispone de suficientes médicos, medicamentos ni equipos para atender a sus habitantes. ¿Qué elemento esencial del derecho a la salud se encuentra principalmente afectado?",
+        opciones: [
+          "A) Disponibilidad.",
+          "B) Accesibilidad.",
+          "C) Aceptabilidad.",
+          "D) Calidad."
+        ],
+        correcta: 0,
+        explicacion: "Según la Observación General N.º 14 del Comité DESC, la disponibilidad exige contar con un número suficiente de establecimientos, bienes, servicios públicos de salud y personal capacitado."
+      },
+      {
+        id: 87,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "27. Un hospital cuenta con personal capacitado, medicamentos suficientes y equipo en buenas condiciones. Sin embargo, durante las consultas no se respeta la privacidad de los pacientes ni sus creencias culturales. ¿Qué elemento del derecho a la salud se está incumpliendo principalmente?",
+        opciones: [
+          "A) Disponibilidad.",
+          "B) Calidad.",
+          "C) Aceptabilidad.",
+          "D) Accesibilidad."
+        ],
+        correcta: 2,
+        explicacion: "La aceptabilidad exige que todos los establecimientos y servicios de salud sean respetuosos de la ética médica, la confidencialidad y culturalmente apropiados."
+      },
+      {
+        id: 88,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "28. Una empresa descarga residuos contaminantes en un río del que varias comunidades obtienen agua. El gobierno establece normas, realiza inspecciones y sanciona a la empresa. ¿Qué obligación del Estado relacionada con el derecho a la salud se está cumpliendo principalmente?",
+        opciones: [
+          "A) Respetar.",
+          "B) Proteger.",
+          "C) Garantizar.",
+          "D) Promover."
+        ],
+        correcta: 1,
+        explicacion: "La obligación de proteger exige que el Estado adopte medidas legislativas y de fiscalización para impedir que terceros (como empresas privadas) vulneren el derecho a la salud de la población."
+      },
+      {
+        id: 89,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "29. Una comunidad rural carece de servicios médicos. El gobierno construye un centro de salud, contrata personal sanitario y proporciona medicamentos para atender a la población. ¿Qué obligación del Estado se está cumpliendo principalmente?",
+        opciones: [
+          "A) Respetar.",
+          "B) Proteger.",
+          "C) No discriminar.",
+          "D) Garantizar."
+        ],
+        correcta: 3,
+        explicacion: "La obligación de garantizar (o cumplir) requiere que el Estado adopte medidas positivas (infraestructura, presupuesto, personal) para dar plena efectividad al derecho cuando la población no puede ejercerlo por sí misma."
+      },
+      {
+        id: 90,
+        parcial: "Tercer Parcial",
+        tema: "5. Derecho a la Salud, Marco Constitucional y Obligaciones del Estado",
+        pregunta: "30. Dos comunidades tienen centros de salud con personal capacitado y medicamentos suficientes. Sin embargo, los habitantes de una de ellas no pueden recibir atención médica porque los costos de las consultas y los estudios superan sus ingresos. ¿Qué elemento del derecho a la salud está principalmente afectado?",
+        opciones: [
+          "A) Accesibilidad.",
+          "B) Disponibilidad.",
+          "C) Calidad.",
+          "D) Aceptabilidad."
+        ],
+        correcta: 0,
+        explicacion: "La accesibilidad abarca cuatro dimensiones: no discriminación, accesibilidad física, accesibilidad económica (asequibilidad) y acceso a la información."
+      }
+    ];
+
+    const STORAGE_KEY = "usep_salud_publica_parciales_v1";
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    const state = {
+      mode: "study",
+      parcial: "Todos",
+      tema: "Todos",
+      search: "",
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      onlyFailed: false,
+      pageSize: 30,
+      currentPage: 1,
+      examLimit: "30",
+      examSubmitted: false,
+      questionOrder: QUESTIONS.map(q => q.id),
+      optionOrders: {},
+      examSubsetIds: null,
+      answers: {}
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.answers) state.answers = parsed.answers;
+          if (parsed.mode === "study" || parsed.mode === "exam") state.mode = parsed.mode;
+          if (parsed.parcial) state.parcial = parsed.parcial;
+          if (parsed.tema) state.tema = parsed.tema;
+          if (parsed.examLimit) state.examLimit = parsed.examLimit;
+          if (typeof parsed.examSubmitted === "boolean") state.examSubmitted = parsed.examSubmitted;
+          if (Array.isArray(parsed.examSubsetIds)) state.examSubsetIds = parsed.examSubsetIds;
+          if (typeof parsed.shuffleQuestions === "boolean") state.shuffleQuestions = parsed.shuffleQuestions;
+          if (typeof parsed.shuffleOptions === "boolean") state.shuffleOptions = parsed.shuffleOptions;
+          if (Array.isArray(parsed.questionOrder) && parsed.questionOrder.length === QUESTIONS.length) {
+            state.questionOrder = parsed.questionOrder;
+          }
+          if (parsed.optionOrders) state.optionOrders = parsed.optionOrders;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          mode: state.mode,
+          parcial: state.parcial,
+          tema: state.tema,
+          examLimit: state.examLimit,
+          examSubmitted: state.examSubmitted,
+          examSubsetIds: state.examSubsetIds,
+          shuffleQuestions: state.shuffleQuestions,
+          shuffleOptions: state.shuffleOptions,
+          questionOrder: state.questionOrder,
+          optionOrders: state.optionOrders,
+          answers: state.answers
+        }));
+      } catch (e) {}
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function ensureOptionOrder(q) {
+      if (!state.shuffleOptions) {
+        return q.opciones.map((_, idx) => idx);
+      }
+      if (!state.optionOrders[q.id] || state.optionOrders[q.id].length !== q.opciones.length) {
+        state.optionOrders[q.id] = shuffleArray(q.opciones.map((_, idx) => idx));
+      }
+      return state.optionOrders[q.id];
+    }
+
+    function getBaseFilteredQuestions() {
+      const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+      const ordered = state.questionOrder.map(id => qMap.get(id)).filter(Boolean);
+      const term = state.search.trim().toLowerCase();
+
+      return ordered.filter(q => {
+        if (state.parcial !== "Todos" && q.parcial !== state.parcial) return false;
+        if (state.tema !== "Todos" && q.tema !== state.tema) return false;
+        if (term) {
+          const inPregunta = q.pregunta.toLowerCase().includes(term);
+          const inTema = q.tema.toLowerCase().includes(term);
+          const inContexto = q.contexto ? q.contexto.toLowerCase().includes(term) : false;
+          const inOpciones = q.opciones.some(op => op.toLowerCase().includes(term));
+          if (!inPregunta && !inTema && !inContexto && !inOpciones) return false;
+        }
+        return true;
+      });
+    }
+
+    function getActiveQuestions() {
+      const base = getBaseFilteredQuestions();
+
+      if (state.mode === "exam") {
+        if (!Array.isArray(state.examSubsetIds)) {
+          buildExamSubset();
+        }
+        const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+        let subset = (state.examSubsetIds || []).map(id => qMap.get(id)).filter(Boolean);
+
+        if (state.onlyFailed && state.examSubmitted) {
+          subset = subset.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correcta);
+        }
+        return subset;
+      }
+
+      if (state.onlyFailed) {
+        return base.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.correcta);
+      }
+
+      return base;
+    }
+
+    function buildExamSubset() {
+      const base = getBaseFilteredQuestions();
+      const pool = shuffleArray(base);
+      const limit = state.examLimit === "all" ? pool.length : Math.min(parseInt(state.examLimit, 10) || 30, pool.length);
+      state.examSubsetIds = pool.slice(0, limit).map(q => q.id);
+      state.examSubmitted = false;
+      state.onlyFailed = false;
+      state.currentPage = 1;
+      saveState();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      loadSavedState();
+      document.getElementById("headerSubtitle").textContent =
+        `Licenciatura en Medicina · ${QUESTIONS.length} preguntas (1°, 2° y 3° Parcial)`;
+      document.getElementById("examLimitSelect").value = state.examLimit;
+      syncToggleButtons();
+      renderParcialTabs();
+      renderTemaDropdown();
+      renderAll();
+    });
+
+    function syncToggleButtons() {
+      document.getElementById("btnStudyMode").classList.toggle("active", state.mode === "study");
+      document.getElementById("btnExamMode").classList.toggle("active", state.mode === "exam");
+
+      const btnSQ = document.getElementById("btnShuffleQ");
+      btnSQ.classList.toggle("active-toggle", state.shuffleQuestions);
+      btnSQ.innerHTML = state.shuffleQuestions ? "✨ Preguntas mezcladas" : "🔀 Mezclar preguntas";
+
+      const btnSO = document.getElementById("btnShuffleOpt");
+      btnSO.classList.toggle("active-toggle", state.shuffleOptions);
+      btnSO.innerHTML = state.shuffleOptions ? "✨ Opciones mezcladas" : "🔡 Mezclar opciones";
+
+      const btnOF = document.getElementById("btnOnlyFailed");
+      btnOF.classList.toggle("active-toggle", state.onlyFailed);
+    }
+
+    function switchMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.onlyFailed = false;
+      state.currentPage = 1;
+
+      if (newMode === "exam") {
+        buildExamSubset();
+      } else {
+        state.examSubmitted = false;
+        document.getElementById("resultBanner").classList.add("hidden");
+      }
+
+      syncToggleButtons();
+      saveState();
+      renderAll();
+    }
+
+    function renderParcialTabs() {
+      const container = document.getElementById("parcialTabs");
+      const parciales = ["Todos", "Primer Parcial", "Segundo Parcial", "Tercer Parcial"];
+
+      container.innerHTML = parciales.map(p => {
+        const count = p === "Todos"
+          ? QUESTIONS.length
+          : QUESTIONS.filter(q => q.parcial === p).length;
+        const label = p === "Todos" ? "Todos los Parciales" : p;
+        const active = state.parcial === p ? "active" : "";
+        return `
+          <button type="button" class="parcial-tab ${active}" onclick="onParcialChange('${p}')">
+            <span>${label}</span>
+            <span class="count-pill">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderTemaDropdown() {
+      const select = document.getElementById("temaSelect");
+      const filteredByParcial = state.parcial === "Todos"
+        ? QUESTIONS
+        : QUESTIONS.filter(q => q.parcial === state.parcial);
+
+      const temasMap = new Map();
+      filteredByParcial.forEach(q => {
+        const key = state.parcial === "Todos" ? `${q.parcial} · ${q.tema}` : q.tema;
+        const val = q.tema;
+        if (!temasMap.has(val)) {
+          temasMap.set(val, { label: key, count: 0 });
+        }
+        temasMap.get(val).count++;
+      });
+
+      let html = `<option value="Todos">Todos los temas (${filteredByParcial.length} preguntas)</option>`;
+      temasMap.forEach((info, temaVal) => {
+        const selected = state.tema === temaVal ? "selected" : "";
+        html += `<option value="${escapeAttr(temaVal)}" ${selected}>${escapeHTML(info.label)} (${info.count})</option>`;
+      });
+
+      select.innerHTML = html;
+    }
+
+    function onParcialChange(newParcial) {
+      state.parcial = newParcial;
+      state.tema = "Todos";
+      state.onlyFailed = false;
+      state.currentPage = 1;
+      if (state.mode === "exam") {
+        buildExamSubset();
+      }
+      renderParcialTabs();
+      renderTemaDropdown();
+      saveState();
+      renderAll();
+    }
+
+    function onTemaChange(newTema) {
+      state.tema = newTema;
+      state.onlyFailed = false;
+      state.currentPage = 1;
+      if (state.mode === "exam") {
+        buildExamSubset();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function onSearchChange(val) {
+      state.search = val;
+      state.currentPage = 1;
+      if (state.mode === "exam") {
+        buildExamSubset();
+      }
+      renderAll();
+    }
+
+    function onExamLimitChange(val) {
+      state.examLimit = val;
+      if (state.mode === "exam") {
+        buildExamSubset();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function startNewSimulacro() {
+      buildExamSubset();
+      state.examSubsetIds.forEach(id => {
+        delete state.answers[id];
+      });
+      document.getElementById("resultBanner").classList.add("hidden");
+      syncToggleButtons();
+      saveState();
+      renderAll();
+    }
+
+    function toggleShuffleQuestions() {
+      state.shuffleQuestions = !state.shuffleQuestions;
+      if (state.shuffleQuestions) {
+        state.questionOrder = shuffleArray(QUESTIONS.map(q => q.id));
+      } else {
+        state.questionOrder = QUESTIONS.map(q => q.id);
+      }
+      state.currentPage = 1;
+      syncToggleButtons();
+      saveState();
+      renderAll();
+    }
+
+    function toggleShuffleOptions() {
+      state.shuffleOptions = !state.shuffleOptions;
+      state.optionOrders = {};
+      if (state.shuffleOptions) {
+        QUESTIONS.forEach(q => {
+          state.optionOrders[q.id] = shuffleArray(q.opciones.map((_, idx) => idx));
+        });
+      }
+      syncToggleButtons();
+      saveState();
+      renderAll();
+    }
+
+    function toggleOnlyFailed() {
+      state.onlyFailed = !state.onlyFailed;
+      state.currentPage = 1;
+      syncToggleButtons();
+      renderAll();
+    }
+
+    function activateFailedReview() {
+      state.onlyFailed = true;
+      state.currentPage = 1;
+      syncToggleButtons();
+      renderAll();
+      document.getElementById("questionsList").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function onPageSizeChange(val) {
+      state.pageSize = parseInt(val, 10) || 30;
+      state.currentPage = 1;
+      renderAll();
+    }
+
+    function changePage(delta) {
+      state.currentPage += delta;
+      renderAll();
+      document.getElementById("questionsList").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectAnswer(questionId, originalOptionIdx) {
+      if (state.mode === "study") {
+        if (state.answers[questionId] !== undefined) return;
+        state.answers[questionId] = originalOptionIdx;
+      } else {
+        if (state.examSubmitted) return;
+        state.answers[questionId] = originalOptionIdx;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function gradeExam() {
+      if (state.mode !== "exam") return;
+      state.examSubmitted = true;
+      saveState();
+      renderAll();
+      document.getElementById("resultBanner").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function jumpToQuestion(questionId) {
+      const active = getActiveQuestions();
+      const idx = active.findIndex(q => q.id === questionId);
+      if (idx === -1) return;
+      const targetPage = Math.floor(idx / state.pageSize) + 1;
+      if (state.currentPage !== targetPage) {
+        state.currentPage = targetPage;
+        renderAll();
+      }
+      setTimeout(() => {
+        const el = document.getElementById(`q-card-${questionId}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 30);
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.remove("open");
+    }
+
+    function confirmReset() {
+      state.answers = {};
+      state.examSubmitted = false;
+      state.onlyFailed = false;
+      state.currentPage = 1;
+      if (state.mode === "exam") {
+        buildExamSubset();
+      }
+      document.getElementById("resultBanner").classList.add("hidden");
+      closeResetModal();
+      syncToggleButtons();
+      saveState();
+      renderAll();
+    }
+
+    function renderAll() {
+      const activeQuestions = getActiveQuestions();
+      updateModeUI(activeQuestions);
+      updateStats(activeQuestions);
+      renderQuestionsList(activeQuestions);
+      renderExamNavigator();
+      if (state.mode === "exam" && state.examSubmitted) {
+        renderExamResultBanner();
+      } else {
+        document.getElementById("resultBanner").classList.add("hidden");
+      }
+    }
+
+    function updateModeUI(activeQuestions) {
+      const examSetupBar = document.getElementById("examSetupBar");
+      const quickGradeContainer = document.getElementById("quickGradeContainer");
+      const btnBottomGrade = document.getElementById("btnBottomGrade");
+      const statModeLabel = document.getElementById("statModeLabel");
+      const statModeHint = document.getElementById("statModeHint");
+
+      if (state.mode === "exam") {
+        examSetupBar.classList.remove("hidden");
+        const showGradeBtn = !state.examSubmitted && activeQuestions.length > 0;
+        quickGradeContainer.style.display = showGradeBtn ? "block" : "none";
+        btnBottomGrade.style.display = showGradeBtn ? "inline-flex" : "none";
+        statModeLabel.textContent = state.examSubmitted ? "Simulacro Calificado" : "Simulacro en Curso";
+        statModeHint.textContent = state.examSubmitted
+          ? "Revisa tus aciertos, fallos y explicaciones abajo."
+          : "Responde a tu ritmo y pulsa Calificar Examen.";
+      } else {
+        examSetupBar.classList.add("hidden");
+        quickGradeContainer.style.display = "none";
+        btnBottomGrade.style.display = "none";
+        statModeLabel.textContent = "Modo Estudio Activo";
+        statModeHint.textContent = "Retroalimentación inmediata al elegir cada opción.";
+      }
+    }
+
+    function updateStats(activeQuestions) {
+      const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+      const scopeList = state.mode === "exam"
+        ? (state.examSubsetIds || []).map(id => qMap.get(id)).filter(Boolean)
+        : getBaseFilteredQuestions();
+
+      const total = scopeList.length;
+      let answered = 0;
+      let ok = 0;
+      let bad = 0;
+
+      scopeList.forEach(q => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (ans === q.correcta) ok++;
+          else bad++;
+        }
+      });
+
+      const pctDone = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById("statProgress").textContent = `${answered} / ${total}`;
+      document.getElementById("statPercent").textContent = `${pctDone}%`;
+      document.getElementById("barCompletion").style.width = `${pctDone}%`;
+
+      const scopeName = state.parcial === "Todos" ? "Los 3 Parciales" : state.parcial;
+      document.getElementById("statScopeText").textContent = `Filtro: ${scopeName} (${total} reactivos)`;
+
+      const btnOnlyFailed = document.getElementById("btnOnlyFailed");
+      const canShowFailed = bad > 0 && (state.mode === "study" || state.examSubmitted);
+      btnOnlyFailed.style.display = canShowFailed ? "inline-flex" : "none";
+      document.getElementById("failedCountBadge").textContent = bad;
+
+      if (state.mode === "exam" && !state.examSubmitted) {
+        document.getElementById("statScore").textContent = `${answered} resp.`;
+        document.getElementById("statGrade10").textContent = "Sin calificar";
+        document.getElementById("barAccuracy").style.width = "0%";
+        document.getElementById("statOk").textContent = "—";
+        document.getElementById("statBad").textContent = "—";
+      } else {
+        const denom = state.mode === "exam" ? total : answered;
+        const grade10 = denom > 0 ? ((ok / denom) * 10).toFixed(1) : "0.0";
+        const accPct = denom > 0 ? Math.round((ok / denom) * 100) : 0;
+
+        document.getElementById("statScore").textContent = `${ok} / ${denom}`;
+        document.getElementById("statGrade10").textContent = `${grade10} / 10`;
+        document.getElementById("barAccuracy").style.width = `${accPct}%`;
+        document.getElementById("statOk").textContent = ok;
+        document.getElementById("statBad").textContent = bad;
+      }
+    }
+
+    function renderExamNavigator() {
+      const nav = document.getElementById("examNavigator");
+      if (state.mode !== "exam") {
+        nav.classList.add("hidden");
+        return;
+      }
+
+      const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+      const subset = (state.examSubsetIds || []).map(id => qMap.get(id)).filter(Boolean);
+      if (subset.length === 0) {
+        nav.classList.add("hidden");
+        return;
+      }
+
+      nav.classList.remove("hidden");
+      let answeredCount = 0;
+
+      const dotsHtml = subset.map((q, idx) => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) answeredCount++;
+
+        let cls = "nav-dot";
+        if (state.examSubmitted) {
+          cls += ans === q.correcta ? " graded-ok" : " graded-bad";
+        } else if (ans !== undefined) {
+          cls += " answered";
+        }
+
+        return `<button type="button" class="${cls}" onclick="jumpToQuestion(${q.id})" title="Pregunta ${idx + 1}">${idx + 1}</button>`;
+      }).join("");
+
+      document.getElementById("navSummary").textContent = `${answeredCount} de ${subset.length} respondidas`;
+      document.getElementById("navDots").innerHTML = dotsHtml;
+    }
+
+    function renderExamResultBanner() {
+      const banner = document.getElementById("resultBanner");
+      const qMap = new Map(QUESTIONS.map(q => [q.id, q]));
+      const subset = (state.examSubsetIds || []).map(id => qMap.get(id)).filter(Boolean);
+
+      const total = subset.length;
+      let ok = 0;
+      let bad = 0;
+      let unanswered = 0;
+
+      const byParcial = {};
+
+      subset.forEach(q => {
+        if (!byParcial[q.parcial]) {
+          byParcial[q.parcial] = { total: 0, ok: 0 };
+        }
+        byParcial[q.parcial].total++;
+
+        const ans = state.answers[q.id];
+        if (ans === undefined) {
+          unanswered++;
+        } else if (ans === q.correcta) {
+          ok++;
+          byParcial[q.parcial].ok++;
+        } else {
+          bad++;
+        }
+      });
+
+      const pct = total > 0 ? Math.round((ok / total) * 100) : 0;
+      const grade10 = total > 0 ? ((ok / total) * 10).toFixed(2) : "0.00";
+
+      document.getElementById("resultScoreBig").textContent = `Calificación: ${grade10} / 10 (${pct}%)`;
+      document.getElementById("resultSubText").textContent =
+        `Aciertos: ${ok} · Errores: ${bad} · Sin responder: ${unanswered} (Total: ${total} preguntas)`;
+
+      const btnReview = document.getElementById("btnBannerReviewFailed");
+      btnReview.style.display = bad > 0 ? "inline-flex" : "none";
+
+      const breakdownHtml = Object.entries(byParcial).map(([pName, data]) => {
+        const pPct = data.total > 0 ? Math.round((data.ok / data.total) * 100) : 0;
+        return `
+          <div class="breakdown-item">
+            <div style="font-weight: 700; margin-bottom: 3px;">${escapeHTML(pName)}</div>
+            <div style="color: #d6e3f5;">${data.ok} / ${data.total} aciertos (${pPct}%)</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("resultBreakdown").innerHTML = breakdownHtml;
+      banner.classList.remove("hidden");
+    }
+
+    function renderQuestionsList(activeQuestions) {
+      const container = document.getElementById("questionsList");
+      const total = activeQuestions.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.currentPage > totalPages) state.currentPage = totalPages;
+      if (state.currentPage < 1) state.currentPage = 1;
+
+      const startIdx = (state.currentPage - 1) * state.pageSize;
+      const endIdx = Math.min(startIdx + state.pageSize, total);
+      const pageItems = activeQuestions.slice(startIdx, endIdx);
+
+      document.getElementById("paginationInfo").textContent = total === 0
+        ? "0 preguntas encontradas"
+        : `Mostrando ${startIdx + 1}–${endIdx} de ${total} preguntas (Página ${state.currentPage} de ${totalPages})`;
+
+      document.getElementById("btnPrevPage").disabled = state.currentPage <= 1;
+      document.getElementById("btnNextPage").disabled = state.currentPage >= totalPages;
+
+      if (pageItems.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🏥</div>
+            <strong style="color: var(--navy-900); font-size: 1.05rem;">No hay preguntas que coincidan con los filtros actuales</strong>
+            <p style="margin-top: 6px; font-size: 0.9rem;">Prueba limpiar el buscador, seleccionar "Todos los Parciales" o desactivar el filtro de falladas.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = pageItems.map((q, localIdx) => {
+        const displayIndex = startIdx + localIdx + 1;
+        const userAns = state.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const reveal = (state.mode === "study" && isAnswered) || (state.mode === "exam" && state.examSubmitted);
+        const optionOrder = ensureOptionOrder(q);
+
+        let statusHtml = "";
+        if (reveal) {
+          if (!isAnswered) {
+            statusHtml = `<span class="status-pill status-pending">Sin responder</span>`;
+          } else if (userAns === q.correcta) {
+            statusHtml = `<span class="status-pill status-ok">✓ Correcta</span>`;
+          } else {
+            statusHtml = `<span class="status-pill status-bad">✕ Incorrecta</span>`;
+          }
+        } else if (state.mode === "exam" && isAnswered) {
+          statusHtml = `<span class="status-pill status-selected">Respondida</span>`;
+        }
+
+        const contextHtml = q.contexto
+          ? `<div class="q-context"><strong>📋 Contexto del caso:</strong> ${escapeHTML(q.contexto)}</div>`
+          : "";
+
+        const optionsHtml = optionOrder.map((origIdx, visualPos) => {
+          const optText = q.opciones[origIdx];
+          const letter = LETTERS[visualPos] || String(visualPos + 1);
+          const isChosen = userAns === origIdx;
+          const isRight = origIdx === q.correcta;
+
+          let btnClass = "opt-btn";
+          let mark = "";
+
+          if (reveal) {
+            if (isRight) {
+              btnClass += " is-correct";
+              mark = "✓";
+            } else if (isChosen && !isRight) {
+              btnClass += " is-wrong";
+              mark = "✕";
+            } else {
+              btnClass += " is-dimmed";
+            }
+          } else if (isChosen) {
+            btnClass += " is-selected";
+            mark = "●";
+          }
+
+          const disabledAttr = reveal ? "disabled" : "";
+
+          return `
+            <button type="button" class="${btnClass}" ${disabledAttr} onclick="selectAnswer(${q.id}, ${origIdx})">
+              <span class="opt-letter">${letter}</span>
+              <span class="opt-body">${escapeHTML(optText)}</span>
+              ${mark ? `<span class="opt-mark">${mark}</span>` : ""}
+            </button>
+          `;
+        }).join("");
+
+        const explanationHtml = reveal ? `
+          <div class="explanation-box">
+            <div class="explanation-title">💡 Fundamento teórico</div>
+            <div>${escapeHTML(q.explicacion)}</div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="q-card" id="q-card-${q.id}">
+            <div class="q-meta">
+              <div class="q-tags">
+                <span class="tag-num">#${displayIndex} (ID ${q.id})</span>
+                <span class="tag-parcial">${escapeHTML(q.parcial)}</span>
+                <span class="tag-tema">${escapeHTML(q.tema)}</span>
+              </div>
+              ${statusHtml}
+            </div>
+            ${contextHtml}
+            <div class="q-text">${escapeHTML(q.pregunta)}</div>
+            <div class="options-stack">
+              ${optionsHtml}
+            </div>
+            ${explanationHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHTML(str);
+    }
+  </script>
+</body>
+</html>
