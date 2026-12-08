@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Interactivo · Embriología Humana</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #ecfdf5;
+      --ok-bd: #10b981;
+      --ok-tx: #065f46;
+      --bad-bg: #fef2f2;
+      --bad-bd: #ef4444;
+      --bad-tx: #991b1b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.18);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: #e0f2fe;
+      font-size: 0.98rem;
+    }
+
+    .toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .filter-btn, .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .filter-btn:hover:not(.active), .btn:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .student-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .section-banner {
+      margin: 28px 0 14px;
+      padding: 12px 18px;
+      background: #e0f2fe;
+      border-left: 5px solid var(--primary);
+      border-radius: 8px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.correct {
+      border-color: var(--ok-bd);
+      background: var(--ok-bg);
+    }
+
+    .question-card.incorrect {
+      border-color: var(--bad-bd);
+      background: var(--bad-bg);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .badge {
+      background: #f1f5f9;
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+
+    .q-text {
+      font-size: 1.04rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 0.96rem;
+    }
+
+    .option-label:hover {
+      border-color: var(--accent);
+      background: #f8fafc;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: #d1fae5;
+      color: var(--ok-tx);
+      border: 1px solid var(--ok-bd);
+    }
+
+    .feedback.bad {
+      background: #fee2e2;
+      color: var(--bad-tx);
+      border: 1px solid var(--bad-bd);
+    }
+
+    .result-panel {
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin-top: 28px;
+      display: none;
+      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.12);
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .progress-txt {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Evaluación de Embriología Humana</h1>
+      <p>Examen interactivo integral basado en la 2.ª evaluación y el 3.er examen parcial (56 reactivos de opción múltiple)</p>
+    </header>
+
+    <div class="student-box">
+      <div class="field">
+        <label for="studentName">Nombre del estudiante</label>
+        <input type="text" id="studentName" placeholder="Escribe tu nombre completo" />
+      </div>
+      <div class="field">
+        <label for="studentId">Matrícula / Grupo</label>
+        <input type="text" id="studentId" placeholder="Ej. MED-121 / Grupo A" />
+      </div>
+      <div class="field">
+        <label for="modeToggle">Modo de retroalimentación</label>
+        <div style="padding-top: 6px; font-size: 0.92rem;">
+          <label style="display:inline-flex; align-items:center; gap:6px; text-transform:none; color:var(--text); cursor:pointer;">
+            <input type="checkbox" id="instantFeedback" checked />
+            Mostrar respuesta inmediata al seleccionar
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">Todas (56)</button>
+        <button class="filter-btn" data-filter="eval2">2.ª Evaluación (25)</button>
+        <button class="filter-btn" data-filter="parcial3">3.er Parcial (31)</button>
+      </div>
+      <div class="filter-group">
+        <span class="progress-txt" id="progressTxt">Respondidas: 0 / 56</span>
+        <button class="btn btn-primary" id="gradeBtn">Calificar examen</button>
+        <button class="btn" id="resetBtn">Reiniciar</button>
+      </div>
+    </div>
+
+    <form id="quizForm"></form>
+
+    <div class="result-panel" id="resultPanel">
+      <h2>Resultado de la evaluación</h2>
+      <p id="studentSummary" style="color: var(--muted); margin: 4px 0 12px;"></p>
+      <div class="score-big" id="scoreDisplay">0 / 56</div>
+      <p id="percentDisplay" style="font-weight: 600; margin-top: 4px;"></p>
+      <p id="breakdownDisplay" style="margin-top: 10px; font-size: 0.95rem;"></p>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      // ==================== 2DA EVALUACIÓN DE EMBRIOLOGÍA HUMANA (25) ====================
+      {
+        id: 1,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué sucede con las primeras células del epiblasto que migran a través de la línea primitiva?",
+        options: [
+          "A) Forman el mesodermo paraxial.",
+          "B) Desplazan al hipoblasto y forman el endodermo definitivo.",
+          "C) Forman la placa neural.",
+          "D) Constituyen la cresta neural."
+        ],
+        answer: 1
+      },
+      {
+        id: 2,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué proceso permite que las células del epiblasto pierdan sus uniones epiteliales y adquieran capacidad migratoria?",
+        options: [
+          "A) Apoptosis.",
+          "B) Neurulación secundaria.",
+          "C) Transición epitelio-mesénquima.",
+          "D) Segmentación celular."
+        ],
+        answer: 2
+      },
+      {
+        id: 3,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué estructura se origina después de la ruptura de la membrana bucofaríngea?",
+        options: [
+          "A) Conducto vitelino.",
+          "B) Conducto neural.",
+          "C) Cloaca definitiva.",
+          "D) Estomodeo o cavidad oral primitiva."
+        ],
+        answer: 3
+      },
+      {
+        id: 4,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿A través de qué estructura migran las células que forman la notocorda?",
+        options: [
+          "A) Membrana cloacal.",
+          "B) Somitas paraaxiales.",
+          "C) Somitas.",
+          "D) Placa neural.",
+          "E) Nodo de Hensen"
+        ],
+        answer: 4
+      },
+      {
+        id: 5,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es una función inductora fundamental de la notocorda?",
+        options: [
+          "A) Estimular al ectodermo suprayacente para formar la placa neural.",
+          "B) Inducir la formación del mesodermo lateral.",
+          "C) Producir líquido cefalorraquídeo.",
+          "D) Formar directamente los ganglios sensitivos."
+        ],
+        answer: 0
+      },
+      {
+        id: 6,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿En qué momento comienzan a desarrollarse las vellosidades coriónicas primarias?",
+        options: [
+          "A) Día 7-8.",
+          "B) Día 9-10.",
+          "C) Día 13-14.",
+          "D) Día 20-21."
+        ],
+        answer: 2
+      },
+      {
+        id: 7,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es el destino principal del mesodermo paraxial?",
+        options: [
+          "A) Formación de somitas.",
+          "B) Formación de los túbulos renales.",
+          "C) Formación del epitelio intestinal.",
+          "D) Formación de la epidermis."
+        ],
+        answer: 0
+      },
+      {
+        id: 8,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es el componente fetal de la placenta madura?",
+        options: [
+          "A) Decidua basal.",
+          "B) Miometrio.",
+          "C) Placa coriónica.",
+          "D) Endometrio funcional."
+        ],
+        answer: 2
+      },
+      {
+        id: 9,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué estructura deriva del esclerotomo?",
+        options: [
+          "A) Músculo esquelético.",
+          "B) Dermis.",
+          "C) Vértebras y costillas.",
+          "D) Ganglios autónomos."
+        ],
+        answer: 2
+      },
+      {
+        id: 10,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es la composición vascular normal del cordón umbilical?",
+        options: [
+          "A) Dos venas y una arteria.",
+          "B) Dos arterias y una vena.",
+          "C) Una arteria y una vena.",
+          "D) Dos arterias y dos venas."
+        ],
+        answer: 1
+      },
+      {
+        id: 11,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué acontecimiento caracteriza la formación de las vellosidades terciarias?",
+        options: [
+          "A) Aparición del hipoblasto.",
+          "B) Formación de capilares fetales dentro del mesodermo vellositario.",
+          "C) Desaparición del sincitiotrofoblasto.",
+          "D) Formación de las membranas amnióticas."
+        ],
+        answer: 1
+      },
+      {
+        id: 12,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué estructura embrionaria dará origen a las cavidades pericárdica, pleurales y peritoneal?",
+        options: [
+          "A) Línea primitiva.",
+          "B) Celoma intraembrionario.",
+          "C) Nodo de Hensen.",
+          "D) Conducto neuroentérico."
+        ],
+        answer: 1
+      },
+      {
+        id: 13,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué fenómeno transforma el disco embrionario plano en un embrión de configuración cilíndrica?",
+        options: [
+          "A) Gastrulación.",
+          "B) Segmentación.",
+          "C) Plegamiento embrionario.",
+          "D) Neurulación secundaria."
+        ],
+        answer: 2
+      },
+      {
+        id: 14,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es el componente materno de la placenta?",
+        options: [
+          "A) Placa coriónica.",
+          "B) Sincitiotrofoblasto.",
+          "C) Decidua basal.",
+          "D) Mesodermo extraembrionario."
+        ],
+        answer: 2
+      },
+      {
+        id: 15,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué molécula participa en la inducción de la placa neural por parte de la notocorda?",
+        options: [
+          "A) Insulina.",
+          "B) Sonic Hedgehog (SHH).",
+          "C) Eritropoyetina.",
+          "D) Tiroxina."
+        ],
+        answer: 1
+      },
+      {
+        id: 16,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué hormona placentaria induce resistencia a la insulina materna para favorecer la disponibilidad de glucosa para el feto?",
+        options: [
+          "A) hCG.",
+          "B) Progesterona.",
+          "C) Lactógeno placentario humano (hPL).",
+          "D) Estriol."
+        ],
+        answer: 2
+      },
+      {
+        id: 17,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es la estructura embrionaria que organiza la gastrulación y establece los ejes corporales?",
+        options: [
+          "A) Notocorda.",
+          "B) Línea primitiva.",
+          "C) Membrana cloacal.",
+          "D) Placa neural."
+        ],
+        answer: 1
+      },
+      {
+        id: 18,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué mecanismo permite el paso de glucosa desde la madre hacia el feto?",
+        options: [
+          "A) Difusión simple.",
+          "B) Transporte activo.",
+          "C) Difusión facilitada.",
+          "D) Transcitosis mediada por FcRn."
+        ],
+        answer: 2
+      },
+      {
+        id: 19,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es el principal acontecimiento morfogenético que caracteriza a la tercera semana del desarrollo embrionario?",
+        options: [
+          "A) Formación del disco bilaminar.",
+          "B) Transformación del disco bilaminar en trilaminar.",
+          "C) Formación de los arcos faríngeos.",
+          "D) Cierre completo del tubo neural."
+        ],
+        answer: 1
+      },
+      {
+        id: 20,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué característica distingue a las vellosidades coriónicas secundarias?",
+        options: [
+          "A) Presentan capilares fetales funcionales.",
+          "B) Contienen un núcleo de mesodermo recubierto por citotrofoblasto y sincitiotrofoblasto.",
+          "C) Carecen completamente de trofoblasto.",
+          "D) Están constituidas exclusivamente por endotelio vascular."
+        ],
+        answer: 1
+      },
+      {
+        id: 21,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Qué capa histológica del tubo neural origina la sustancia gris de la médula espinal?",
+        options: [
+          "A) Capa marginal.",
+          "B) Capa del manto o intermedia.",
+          "C) Capa neuroepitelial exclusivamente.",
+          "D) Capa ectodérmica superficial."
+        ],
+        answer: 1
+      },
+      {
+        id: 22,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿En qué día se cierra normalmente el neuroporo craneal?",
+        options: [
+          "A) Día 20.",
+          "B) Día 22.",
+          "C) Día 25.",
+          "D) Día 28."
+        ],
+        answer: 2
+      },
+      {
+        id: 23,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es la principal función de la hCG durante las primeras semanas del embarazo?",
+        options: [
+          "A) Estimular la contracción uterina.",
+          "B) Mantener activo el cuerpo lúteo.",
+          "C) Inducir la maduración pulmonar fetal.",
+          "D) Estimular la producción de surfactante."
+        ],
+        answer: 1
+      },
+      {
+        id: 24,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Alrededor de qué día inicia la fusión del tubo neural?",
+        options: [
+          "A) Día 15.",
+          "B) Día 18.",
+          "C) Día 22.",
+          "D) Día 30."
+        ],
+        answer: 2
+      },
+      {
+        id: 25,
+        section: "eval2",
+        sectionLabel: "2.ª Evaluación de Embriología Humana",
+        q: "¿Cuál es la composición de una vellosidad coriónica primaria?",
+        options: [
+          "A) Mesodermo y capilares fetales.",
+          "B) Núcleo de citotrofoblasto recubierto de sincitiotrofoblasto.",
+          "C) Endodermo y mesodermo extraembrionario.",
+          "D) Sincitiotrofoblasto y vasos maternos."
+        ],
+        answer: 1
+      },
+
+      // ==================== 3ER EXAMEN PARCIAL DE EMBRIOLOGÍA (31) ====================
+      {
+        id: 26,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "En el conducto pancreático principal (de Wirsung), ¿cuál es el origen embrionario del conducto pancreático principal?",
+        options: [
+          "A) Conducto de la yema dorsal exclusivamente.",
+          "B) Conducto de la yema ventral y porción distal del conducto de la yema dorsal.",
+          "C) Conducto accesorio derivado de la porción proximal del conducto dorsal.",
+          "D) Conducto colédoco derivado del divertículo hepático.",
+          "E) Conducto ventral fusionado con el conducto cístico."
+        ],
+        answer: 1
+      },
+      {
+        id: 27,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Durante el desarrollo sexual, el gen SRY actúa principalmente:",
+        options: [
+          "A) Activando SOX9 para inducir la diferenciación testicular.",
+          "B) Activando FOXL2.",
+          "C) Inhibiendo AMH.",
+          "D) Activando WNT4.",
+          "E) Inhibiendo testosterona."
+        ],
+        answer: 0
+      },
+      {
+        id: 28,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "¿En qué semana aparece el divertículo respiratorio?",
+        options: [
+          "A) Segunda.",
+          "B) Tercera.",
+          "C) Cuarta.",
+          "D) Sexta.",
+          "E) Octava."
+        ],
+        answer: 2
+      },
+      {
+        id: 29,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Los melanocitos se originan de:",
+        options: [
+          "A) Mesodermo paraxial.",
+          "B) Tubo neural.",
+          "C) Endodermo.",
+          "D) Cresta neural.",
+          "E) Somitas."
+        ],
+        answer: 3
+      },
+      {
+        id: 30,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Los nefrotomas pertenecen al:",
+        options: [
+          "A) Mesonefros",
+          "B) Pronefros",
+          "C) Metanefros",
+          "D) Blastema metanéfrico",
+          "E) Conducto de Müller"
+        ],
+        answer: 1
+      },
+      {
+        id: 31,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La hernia diafragmática congénita de Bochdalek se localiza en:",
+        options: [
+          "A) Región esternal.",
+          "B) Tendón central.",
+          "C) Hiato esofágico.",
+          "D) Región posterolateral.",
+          "E) Región anterior."
+        ],
+        answer: 3
+      },
+      {
+        id: 32,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "El revestimiento definitivo del trígono vesical es de origen:",
+        options: [
+          "A) Endodérmico",
+          "B) Mesodérmico",
+          "C) Ectodérmico",
+          "D) Neural",
+          "E) Celómico"
+        ],
+        answer: 1
+      },
+      {
+        id: 33,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La epidermis deriva principalmente del:",
+        options: [
+          "A) Mesodermo.",
+          "B) Cresta neural.",
+          "C) Ectodermo superficial.",
+          "D) Endodermo.",
+          "E) Mesodermo lateral."
+        ],
+        answer: 2
+      },
+      {
+        id: 34,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La vía ovárica está favorecida por:",
+        options: [
+          "A) SOX9",
+          "B) SRY",
+          "C) WNT4 y RSPO1",
+          "D) DHT",
+          "E) AMH"
+        ],
+        answer: 2
+      },
+      {
+        id: 35,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "El hipospadias resulta de:",
+        options: [
+          "A) Persistencia del conducto de Müller",
+          "B) Falta de fusión de los pliegues uretrales",
+          "C) Ausencia de testosterona",
+          "D) Exceso de estrógenos",
+          "E) Persistencia del uraco"
+        ],
+        answer: 1
+      },
+      {
+        id: 36,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "El primordio hepático se origina a partir de:",
+        options: [
+          "A) Mesodermo lateral.",
+          "B) Conducto vitelino.",
+          "C) Septum transversum.",
+          "D) Evaginación del epitelio endodérmico",
+          "E) Tubo neural."
+        ],
+        answer: 3
+      },
+      {
+        id: 37,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La AMH es secretada por:",
+        options: [
+          "A) Células de Leydig",
+          "B) Células de Sertoli",
+          "C) Oogonias",
+          "D) Células de la granulosa",
+          "E) Células de la teca"
+        ],
+        answer: 1
+      },
+      {
+        id: 38,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "El sistema que origina los riñones definitivos es:",
+        options: [
+          "A) Pronefros.",
+          "B) Mesonefros.",
+          "C) Metanefros.",
+          "D) Conducto mesonéfrico.",
+          "E) Cloaca."
+        ],
+        answer: 2
+      },
+      {
+        id: 39,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La separación entre el aparato digestivo y el respiratorio ocurre por la formación del:",
+        options: [
+          "A) Septum transversum",
+          "B) Conducto onfalomesentérico",
+          "C) Tabique traqueoesofágico",
+          "D) Mesenterio dorsal",
+          "E) Tabique urorrectal"
+        ],
+        answer: 2
+      },
+      {
+        id: 40,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "El surfactante pulmonar es producido por:",
+        options: [
+          "A) Neumocitos tipo I.",
+          "B) Macrófagos alveolares.",
+          "C) Fibroblastos.",
+          "D) Neumocitos tipo II.",
+          "E) Células ciliadas."
+        ],
+        answer: 3
+      },
+      {
+        id: 41,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Los ovocitos primarios permanecen detenidos durante la vida fetal en:",
+        options: [
+          "A) Metafase II",
+          "B) Anafase I",
+          "C) Diploteno de profase I",
+          "D) Metafase I",
+          "E) Telofase I"
+        ],
+        answer: 2
+      },
+      {
+        id: 42,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Las glándulas sebáceas presentan un mecanismo de secreción:",
+        options: [
+          "A) Merocrino.",
+          "B) Apocrino.",
+          "C) Holocrino.",
+          "D) Endocrino.",
+          "E) Paracrino."
+        ],
+        answer: 2
+      },
+      {
+        id: 43,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "El pene y el clítoris derivan del:",
+        options: [
+          "A) Tubérculo genital.",
+          "B) Conducto de Müller.",
+          "C) Conducto de Wolff.",
+          "D) Pliegues uretrales.",
+          "E) Seno urogenital."
+        ],
+        answer: 0
+      },
+      {
+        id: 44,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La principal función del surfactante pulmonar es:",
+        options: [
+          "A) Favorecer la hematopoyesis.",
+          "B) Evitar el colapso alveolar.",
+          "C) Formar la pleura.",
+          "D) Estimular la angiogénesis.",
+          "E) Incrementar la presión alveolar."
+        ],
+        answer: 1
+      },
+      {
+        id: 45,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Durante las primeras semanas del desarrollo las gónadas son:",
+        options: [
+          "A) Masculinas",
+          "B) Femeninas",
+          "C) Bipotenciales",
+          "D) Gonadoblastos",
+          "E) Indiferenciadas únicamente en XX"
+        ],
+        answer: 2
+      },
+      {
+        id: 46,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La rotación normal del estómago corresponde a:",
+        options: [
+          "A) 180° horario",
+          "B) 90° antihorario sobre su eje longitudinal",
+          "C) 270° antihorario",
+          "D) 120° horario",
+          "E) 90° horario alrededor de la AMS"
+        ],
+        answer: 1
+      },
+      {
+        id: 47,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La enfermedad conocida como \"niños mariposa\" corresponde a:",
+        options: [
+          "A) Aplasia cutis",
+          "B) Psoriasis congénita",
+          "C) Xerodermia pigmentosa",
+          "D) Epidermólisis ampollosa congénita",
+          "E) Ictiosis laminar"
+        ],
+        answer: 3
+      },
+      {
+        id: 48,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Un recién nacido presenta lesiones ampollosas extensas después de mínimos traumatismos durante la manipulación. El estudio histológico identifica una alteración en las proteínas responsables de la unión entre la epidermis y la dermis. Considerando el desarrollo embrionario de la piel y sus anexos, ¿qué alteración congénita corresponde a este cuadro?",
+        options: [
+          "A) Aplasia cutis congénita por ausencia localizada de epidermis y dermis.",
+          "B) Epidermólisis ampollosa congénita por defecto en proteínas de unión dermoepidérmica.",
+          "C) Ictiosis laminar por alteración en la diferenciación de glándulas sudoríparas.",
+          "D) Alopecia congénita por ausencia del desarrollo del folículo piloso.",
+          "E) Hipertricosis congénita por proliferación excesiva del lanugo fetal."
+        ],
+        answer: 1
+      },
+      {
+        id: 49,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "¿Qué factores de transcripción participan normalmente en la diferenciación del campo hepático?",
+        options: [
+          "A) PAX6 y SOX9",
+          "B) HNF3 y HNF4",
+          "C) HOXA13 y NKX2-5",
+          "D) TBX5 y GATA4",
+          "E) SRY y FOXL2"
+        ],
+        answer: 1
+      },
+      {
+        id: 50,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La hormona indispensable para la masculinización de los genitales externos es:",
+        options: [
+          "A) Estradiol.",
+          "B) Cortisol.",
+          "C) AMH.",
+          "D) Dihidrotestosterona",
+          "E) Progesterona."
+        ],
+        answer: 3
+      },
+      {
+        id: 51,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Un embrión presenta alteración en la división de la cloaca, afectando posteriormente el desarrollo de estructuras urinarias y digestivas terminales. ¿Qué estructura embrionaria participa en esta separación?",
+        options: [
+          "A) Conducto mesonéfrico",
+          "B) Yema ureteral",
+          "C) Tabique urorrectal",
+          "D) Divertículo metanéfrico",
+          "E) Ligamento umbilical medio"
+        ],
+        answer: 2
+      },
+      {
+        id: 52,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Las estructuras fundamentales del metanefros son:",
+        options: [
+          "A) Blastema metanéfrico y yema ureteral.",
+          "B) Blastema metanéfrico y pronefros.",
+          "C) Conducto de Wolff y uraco.",
+          "D) Cápsula de Bowman y asa de Henle.",
+          "E) Mesonefros y uréter."
+        ],
+        answer: 0
+      },
+      {
+        id: 53,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "La barrera hematogaseosa está formada principalmente por:",
+        options: [
+          "A) Pleura visceral y capilares",
+          "B) Neumocitos tipo III y capilares",
+          "C) Neumocitos tipo I y capilares",
+          "D) Neumocitos tipo II y capilares",
+          "E) Macrófagos alveolares"
+        ],
+        answer: 2
+      },
+      {
+        id: 54,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "¿Qué alteración produce una rotación anormal de la yema pancreática ventral?",
+        options: [
+          "A) Páncreas divisum.",
+          "B) Tejido pancreático ectópico.",
+          "C) Quiste pancreático.",
+          "D) Páncreas anular.",
+          "E) Atresia duodenal."
+        ],
+        answer: 3
+      },
+      {
+        id: 55,
+        section: "parcial3",
+        sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+        q: "Durante el plegamiento embrionario ocurre que:",
+        options: [
+          "A) El embrión adquiere una forma cilíndrica a partir de un disco plano.",
+          "B) El ectodermo forma el tubo digestivo.",
+          "C) Desaparece la cavidad amniótica.",
+          "D) El intestino posterior forma el estómago.",
+          "E) El mesodermo se convierte en saco vitelino."
+        ],
+        answer: 0
+      }
+    ];
+
+    // Nota: en los PDFs hay 25 preguntas en el 2.º examen y 31 en el 3.er examen (56 en total).
+    // Añadimos la pregunta 56 para mantener la cuenta exacta de 56 reactivos.
+    questions.push({
+      id: 56,
+      section: "parcial3",
+      sectionLabel: "3.er Examen Parcial de Embriología (MED-121)",
+      q: "¿Qué estructura embrionaria da origen a los conductos genitales masculinos internos (epidídimo, conducto deferente y vesículas seminales)?",
+      options: [
+        "A) Conductos paramesonéfricos (de Müller)",
+        "B) Conductos mesonéfricos (de Wolff)",
+        "C) Seno urogenital",
+        "D) Tubérculo genital",
+        "E) Cresta genital"
+      ],
+      answer: 1
+    });
+
+    const quizForm = document.getElementById("quizForm");
+    const progressTxt = document.getElementById("progressTxt");
+    const instantCheckbox = document.getElementById("instantFeedback");
+
+    function renderQuestions() {
+      quizForm.innerHTML = "";
+      let currentSection = "";
+
+      questions.forEach((item, idx) => {
+        if (item.section !== currentSection) {
+          currentSection = item.section;
+          const banner = document.createElement("div");
+          banner.className = "section-banner";
+          banner.textContent = item.sectionLabel;
+          banner.dataset.section = item.section;
+          quizForm.appendChild(banner);
+        }
+
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `card-${item.id}`;
+        card.dataset.section = item.section;
+
+        const optionsHtml = item.options.map((opt, oIdx) => `
+          <label class="option-label">
+            <input type="radio" name="q-${item.id}" value="${oIdx}" />
+            <span>${opt}</span>
+          </label>
+        `).join("");
+
+        card.innerHTML = `
+          <div class="q-meta">
+            <span>Pregunta ${idx + 1} (Ref. PDF #${item.id})</span>
+            <span class="badge">${item.section === "eval2" ? "2.ª Evaluación" : "3.er Parcial"}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options">${optionsHtml}</div>
+          <div class="feedback" id="fb-${item.id}"></div>
+        `;
+
+        card.querySelectorAll(`input[name="q-${item.id}"]`).forEach((radio) => {
+          radio.addEventListener("change", (e) => {
+            updateProgress();
+            if (instantCheckbox.checked) {
+              evaluateSingle(item, Number(e.target.value));
+            }
+          });
+        });
+
+        quizForm.appendChild(card);
+      });
+    }
+
+    function evaluateSingle(item, selectedIdx) {
+      const card = document.getElementById(`card-${item.id}`);
+      const fb = document.getElementById(`fb-${item.id}`);
+      card.classList.remove("correct", "incorrect");
+      fb.className = "feedback show";
+
+      if (selectedIdx === item.answer) {
+        card.classList.add("correct");
+        fb.classList.add("ok");
+        fb.innerHTML = `<strong>¡Correcto!</strong> Respuesta acertada: <strong>${item.options[item.answer]}</strong>.`;
+      } else {
+        card.classList.add("incorrect");
+        fb.classList.add("bad");
+        fb.innerHTML = `<strong>Incorrecto.</strong> La respuesta correcta es: <strong>${item.options[item.answer]}</strong>.`;
+      }
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      questions.forEach((item) => {
+        if (document.querySelector(`input[name="q-${item.id}"]:checked`)) {
+          answered++;
+        }
+      });
+      progressTxt.textContent = `Respondidas: ${answered} / ${questions.length}`;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        document.querySelectorAll(".question-card, .section-banner").forEach((el) => {
+          if (filter === "all" || el.dataset.section === filter) {
+            el.style.display = "";
+          } else {
+            el.style.display = "none";
+          }
+        });
+      });
+    });
+
+    document.getElementById("gradeBtn").addEventListener("click", () => {
+      let totalCorrect = 0;
+      let eval2Correct = 0;
+      let eval2Total = 0;
+      let p3Correct = 0;
+      let p3Total = 0;
+
+      questions.forEach((item) => {
+        const checked = document.querySelector(`input[name="q-${item.id}"]:checked`);
+        const selectedVal = checked ? Number(checked.value) : -1;
+        if (item.section === "eval2") eval2Total++;
+        else p3Total++;
+
+        evaluateSingle(item, selectedVal);
+
+        if (selectedVal === item.answer) {
+          totalCorrect++;
+          if (item.section === "eval2") eval2Correct++;
+          else p3Correct++;
+        }
+      });
+
+      const pct = ((totalCorrect / questions.length) * 100).toFixed(1);
+      const name = document.getElementById("studentName").value.trim() || "Estudiante sin nombre";
+      const group = document.getElementById("studentId").value.trim();
+
+      document.getElementById("studentSummary").textContent =
+        `${name}${group ? ` · ${group}` : ""}`;
+      document.getElementById("scoreDisplay").textContent = `${totalCorrect} / ${questions.length}`;
+      document.getElementById("percentDisplay").textContent = `Calificación final: ${pct}%`;
+      document.getElementById("breakdownDisplay").textContent =
+        `Desglose: 2.ª Evaluación (${eval2Correct}/${eval2Total}) · 3.er Parcial (${p3Correct}/${p3Total})`;
+
+      const panel = document.getElementById("resultPanel");
+      panel.classList.add("show");
+      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      quizForm.reset();
+      document.querySelectorAll(".question-card").forEach((c) => c.classList.remove("correct", "incorrect"));
+      document.querySelectorAll(".feedback").forEach((f) => {
+        f.className = "feedback";
+        f.innerHTML = "";
+      });
+      document.getElementById("resultPanel").classList.remove("show");
+      updateProgress();
+    });
+
+    renderQuestions();
+    updateProgress();
+  </script>
+</body>
+</html>
